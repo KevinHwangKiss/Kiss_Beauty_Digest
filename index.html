@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiss Beauty Digest — Beauty Trend Radar (Demo)</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.1.0/tabler-icons.min.css">
+<style>
+:root{
+  --color-background-primary:#ffffff;
+  --color-background-secondary:#f7f6f3;
+  --color-text-primary:#231F20;
+  --color-text-secondary:#6b6864;
+  --color-border-tertiary:#e3e1dc;
+  --color-border-secondary:#cfccc6;
+  --border-radius-lg:12px;
+  --border-radius-md:8px;
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:24px 16px;
+  background:#eeece8;
+  font-family:var(--font-sans);
+  display:flex;
+  justify-content:center;
+}
+.page-wrap{max-width:900px;width:100%}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--kr:#D72934;--kc:#EFEDE9;--kg:#FDF097;--ki:#231F20}
+
+/* ── HEADER ── */
+.plt-hdr{background:var(--kr);padding:0;border-radius:var(--border-radius-lg) var(--border-radius-lg) 0 0;overflow:hidden}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+.hdr-logo img{height:32px;display:block}
+.hdr-right{display:flex;align-items:center;gap:10px}
+.iss-badge{background:var(--kg);color:#4a3800;font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;white-space:nowrap}
+.hdr-bottom{background:rgba(0,0,0,.18);padding:10px 20px;display:flex;align-items:center;justify-content:space-between}
+.hdr-title{color:#fff;font-size:18px;font-weight:600;letter-spacing:.2px}
+.hdr-meta{color:rgba(255,255,255,.75);font-size:13px}
+
+/* ── TABS ── */
+.navs{display:flex;background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);overflow-x:auto}
+.nt{padding:12px 20px;font-size:14px;cursor:pointer;white-space:nowrap;color:var(--color-text-secondary);border-bottom:3px solid transparent;display:flex;align-items:center;gap:6px;background:none;border-top:none;border-left:none;border-right:none;font-family:var(--font-sans);font-weight:500;transition:all .15s}
+.nt.on{color:var(--kr);border-bottom-color:var(--kr)}
+.nt:hover:not(.on){background:var(--color-background-secondary);color:var(--color-text-primary)}
+.nt i{font-size:17px}
+.nt .tab-count{background:var(--color-background-secondary);color:var(--color-text-secondary);font-size:11px;padding:1px 6px;border-radius:8px;font-weight:600}
+.nt.on .tab-count{background:var(--kr);color:#fff}
+
+/* ── SECTIONS ── */
+.sec{display:none;padding:20px}
+.sec.on{display:block}
+
+/* ── ZONE HEADERS ── */
+.zone-hdr{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--border-radius-md);margin-bottom:14px}
+.zone-hdr.ext{background:linear-gradient(135deg,#e3f2fd,#f0f7ff);border:1px solid #90caf9}
+.zone-hdr.int{background:linear-gradient(135deg,#e8f5e9,#f1faf2);border:1px solid #a5d6a7}
+.zone-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.zone-icon.ext{background:#1565c0}
+.zone-icon.int{background:#2e7d32}
+.zone-icon i{color:#fff;font-size:19px}
+.zone-label{font-size:14px;font-weight:600}
+.zone-label.ext{color:#0d47a1}
+.zone-label.int{color:#1b5e20}
+.zone-sub{font-size:13px;color:var(--color-text-secondary);margin-top:1px}
+.zone-badge{font-size:12px;padding:3px 10px;border-radius:10px;font-weight:600;margin-left:auto;white-space:nowrap}
+.zone-badge.ext{background:#1565c0;color:#fff}
+.zone-badge.int{background:#2e7d32;color:#fff}
+
+/* ── TREND GRID ── */
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.tc{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px}
+.tct{font-size:13px;font-weight:700;color:var(--kr);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;display:flex;align-items:center;gap:6px;padding-bottom:8px;border-bottom:2px solid var(--kr)}
+.tct i{font-size:16px}
+.ti{font-size:14px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);display:flex;align-items:flex-start;gap:8px;line-height:1.5;cursor:pointer;transition:all .12s;border-radius:4px}
+.ti:hover{background:var(--color-background-primary);padding-left:6px;color:var(--kr)}
+.ti:last-child{border-bottom:none}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--kr);margin-top:5px;flex-shrink:0}
+.dot.amb{background:#e65100}
+.ti-lbl{flex:1}
+.ti-ic{font-size:13px;color:var(--color-text-secondary);flex-shrink:0;margin-top:2px;transition:transform .15s}
+.ti:hover .ti-ic{color:var(--kr);transform:translateX(2px)}
+
+/* ── POPUP ── */
+.popup-area{display:none;margin-top:12px;border:2px solid var(--kr);border-radius:var(--border-radius-lg);overflow:hidden;background:var(--color-background-primary)}
+.popup-area.open{display:block}
+.popup-hdr{background:var(--kr);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+.popup-title{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.popup-close{background:rgba(255,255,255,.2);border:none;color:#fff;font-size:17px;cursor:pointer;line-height:1;font-family:var(--font-sans);padding:3px 8px;border-radius:6px}
+.popup-close:hover{background:rgba(255,255,255,.35)}
+.popup-body{padding:16px}
+.stat-row{display:flex;gap:10px;margin-bottom:12px}
+.stat{flex:1;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;text-align:center;border:0.5px solid var(--color-border-tertiary)}
+.stat-v{font-size:17px;font-weight:700;color:var(--kr)}
+.stat-l{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.ttag{font-size:12px;padding:3px 10px;border-radius:10px;font-weight:500}
+.ttag.hot{background:#fce4ec;color:#880e4f}
+.ttag.new{background:#e8f5e9;color:#1b5e20}
+.ttag.vol{background:#e3f2fd;color:#0d47a1}
+.p-desc{font-size:14px;line-height:1.7;color:var(--color-text-primary);margin-bottom:12px}
+.p-insight{background:#fff8e1;border-left:4px solid var(--kr);padding:10px 12px;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;font-size:14px;line-height:1.6;color:var(--color-text-primary);margin-bottom:12px}
+.p-insight strong{color:var(--kr);display:block;margin-bottom:4px;font-size:13px;text-transform:uppercase;letter-spacing:.4px}
+.links-title{font-size:12px;font-weight:700;color:var(--color-text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.link-row{display:flex;align-items:center;gap:8px;padding:7px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);margin-bottom:5px;text-decoration:none;background:var(--color-background-secondary);transition:all .12s;cursor:pointer}
+.link-row:hover{background:var(--color-background-primary);border-color:var(--kr);transform:translateX(2px)}
+.link-src{font-size:12px;font-weight:600;color:var(--color-text-secondary);width:80px;flex-shrink:0}
+.link-txt{font-size:13px;color:var(--color-text-primary);flex:1;line-height:1.35}
+.link-arr{font-size:15px;color:var(--kr);flex-shrink:0}
+.hint{font-size:13px;color:var(--color-text-secondary);margin-bottom:12px;display:flex;align-items:center;gap:6px;background:var(--color-background-secondary);padding:8px 12px;border-radius:var(--border-radius-md)}
+
+/* ── OUR PRODUCTS ── */
+.how-box{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:14px;display:flex;align-items:flex-start;gap:8px}
+.how-box i{color:var(--kr);font-size:16px;flex-shrink:0;margin-top:1px}
+.how-text{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.how-text strong{color:var(--color-text-primary)}
+.fit-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.fit-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:13px;transition:all .2s}
+.fit-card:hover{border-color:var(--color-border-secondary);background:var(--color-background-secondary)}
+.fit-card.updated{border-color:#2e7d32;border-width:2px}
+.fit-trend{font-size:12px;color:var(--color-text-secondary);margin-bottom:4px;display:flex;align-items:center;gap:4px}
+.fit-trend i{font-size:12px;color:var(--kr)}
+.fit-product{font-size:14px;font-weight:600;color:var(--color-text-primary);margin-bottom:8px;line-height:1.3}
+.fit-status{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.fit-chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;padding:4px 10px;border-radius:10px;font-weight:600;transition:all .3s}
+.chip-hi{background:#e8f5e9;color:#1b5e20}
+.chip-md{background:#fff3e0;color:#bf360c}
+.chip-gap{background:#fce4ec;color:#880e4f}
+.chip-pend{background:#e3f2fd;color:#0d47a1}
+.fit-sig{font-size:13px;color:var(--color-text-secondary);line-height:1.5}
+.fit-sig strong{color:var(--color-text-primary);font-weight:600}
+.tip-wrap{position:relative;display:inline-flex;align-items:center}
+.hover-q{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:var(--color-background-secondary);border:1px solid var(--color-border-secondary);font-size:12px;color:var(--color-text-secondary);cursor:default;flex-shrink:0;font-weight:700;line-height:1}
+.tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:270px;background:#ffffff;border:1px solid #d8d6d2;border-radius:var(--border-radius-lg);padding:13px;font-size:13px;line-height:1.55;color:#231F20;z-index:20;display:none;box-shadow:0 8px 24px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.1)}
+.tip-wrap:hover .tip{display:block}
+.tip-title{font-weight:700;margin-bottom:6px;font-size:13px;color:#231F20}
+.tip-row{display:flex;align-items:flex-start;gap:6px;margin-bottom:4px;font-size:13px;color:#231F20}
+.tip-dot{width:6px;height:6px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.tip-dot.grn{background:#2e7d32}
+.tip-dot.amb{background:#e65100}
+.tip-note{margin-top:7px;padding-top:7px;border-top:0.5px solid #e3e1dc;font-size:12px;color:#6b6864;font-style:italic}
+.upd-badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;padding:1px 6px;border-radius:7px;background:#e8f5e9;color:#1b5e20;margin-left:4px;font-weight:600}
+.ai-upd{font-size:11px;color:#0d47a1;display:flex;align-items:center;gap:4px;margin-top:4px}
+.divider{height:0.5px;background:var(--color-border-tertiary);margin:16px 0}
+
+/* ── SALES ── */
+.kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kc{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:14px;text-align:center;border:0.5px solid var(--color-border-tertiary)}
+.klbl{font-size:13px;color:var(--color-text-secondary);margin-bottom:4px}
+.kval{font-size:23px;font-weight:700;color:var(--kr)}
+.ksub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.brow{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.blbl{font-size:14px;width:86px;flex-shrink:0;color:var(--color-text-secondary);font-weight:500}
+.btrk{flex:1;background:var(--color-background-secondary);height:16px;border-radius:4px;overflow:hidden}
+.bfill{height:100%;background:var(--kr);border-radius:4px}
+.bval{font-size:14px;width:58px;text-align:right;font-weight:600;color:var(--color-text-primary)}
+.bwow{font-size:13px;width:55px;text-align:right;font-weight:600}
+.dtbl{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+.dtbl th{background:var(--ki);color:#fff;padding:9px 10px;text-align:left;font-weight:600;font-size:13px}
+.dtbl td{padding:9px 10px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);font-size:14px}
+.dtbl tr:nth-child(even) td{background:var(--color-background-secondary)}
+.ctag{display:inline-block;font-size:12px;padding:2px 7px;border-radius:8px;margin-right:3px;font-weight:600}
+.ch-c{background:#e3f2fd;color:#0d47a1}
+.ch-a{background:#fff8e1;color:#e65100}
+.ch-w{background:#e8f5e9;color:#1b5e20}
+.ch-u{background:#fce4ec;color:#880e4f}
+.ch-s{background:#ede7f6;color:#4527a0}
+.t3g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.t3c{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px}
+.t3r{font-size:12px;color:var(--color-text-secondary);margin-bottom:3px;font-weight:600}
+.t3n{font-size:13px;font-weight:600;line-height:1.4;margin-bottom:5px;color:var(--color-text-primary)}
+.t3v{font-size:16px;font-weight:700;color:var(--kr)}
+.t3w{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.stitle{font-size:16px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:7px;color:var(--color-text-primary)}
+.stitle i{color:var(--kr);font-size:19px}
+
+/* ── ANALYSIS ── */
+.gc{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:13px;margin-bottom:9px;display:flex;align-items:center;gap:12px;background:var(--color-background-primary);transition:border-color .15s}
+.gc:hover{border-color:var(--color-border-secondary)}
+.gic{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.gic.op{background:#e8f5e9}
+.gic.rk{background:#fff3e0}
+.gic.op i{color:#2e7d32;font-size:19px}
+.gic.rk i{color:#e65100;font-size:19px}
+.gb{flex:1}
+.gt{font-size:14px;font-weight:600;margin-bottom:3px;color:var(--color-text-primary)}
+.gd{font-size:13px;color:var(--color-text-secondary);line-height:1.5}
+.gbdg{font-size:12px;padding:3px 9px;border-radius:10px;white-space:nowrap;font-weight:600}
+.bop{background:#e8f5e9;color:#1b5e20}
+.brk{background:#fff3e0;color:#bf360c}
+.ao{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;font-size:14px;line-height:1.7;color:var(--color-text-primary);min-height:60px;white-space:pre-wrap}
+.ai-btn{background:var(--kr);color:#fff;border:none;padding:8px 16px;border-radius:var(--border-radius-md);font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:var(--font-sans);font-weight:500}
+.ai-btn:hover{opacity:.9}
+.ai-btn:disabled{opacity:.5;cursor:not-allowed}
+.notebar{background:#fff8e1;border:0.5px solid #f9c74f;color:#7a5c00;padding:9px 13px;border-radius:var(--border-radius-md);font-size:13px;margin-bottom:14px;display:flex;align-items:flex-start;gap:7px;line-height:1.5}
+
+/* ── TEAM INPUT ── */
+.imp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.imp-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;background:var(--color-background-primary)}
+.imp-icon{font-size:24px;margin-bottom:7px;color:var(--kr)}
+.imp-icon i{font-size:24px}
+.imp-title{font-size:14px;font-weight:600;margin-bottom:4px;color:var(--color-text-primary)}
+.imp-desc{font-size:13px;color:var(--color-text-secondary);line-height:1.5}
+.imp-card.hi{border-color:var(--kr);border-width:2px}
+.flw-wrap{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;margin-bottom:14px}
+.flw-title{font-size:14px;font-weight:600;margin-bottom:12px;color:var(--color-text-primary);display:flex;align-items:center;gap:6px}
+.flw-title i{color:var(--kr)}
+.flw-steps{display:flex;align-items:stretch}
+.flw-step{flex:1;text-align:center;padding:8px 4px;position:relative}
+.flw-step:not(:last-child)::after{content:"";position:absolute;right:-1px;top:50%;transform:translateY(-50%);width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:10px solid var(--color-border-secondary);z-index:1}
+.flw-icon{width:38px;height:38px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.flw-icon.s1{background:#e8f5e9;color:#2e7d32}
+.flw-icon.s2{background:#e3f2fd;color:#0d47a1}
+.flw-icon.s3{background:#fff3e0;color:#e65100}
+.flw-icon.s4{background:#fce4ec;color:#880e4f}
+.flw-icon.s5{background:#ede7f6;color:#4527a0}
+.flw-lbl{font-size:13px;font-weight:600;color:var(--color-text-primary);margin-bottom:2px}
+.flw-sub{font-size:12px;color:var(--color-text-secondary);line-height:1.3}
+.dp{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:14px}
+.dp-hdr{background:var(--ki);color:#fff;padding:8px 13px;font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.dp-body{padding:10px 13px}
+.dp-row{display:flex;gap:8px;font-size:13px;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);align-items:flex-start;line-height:1.5}
+.dp-row:last-child{border-bottom:none}
+.dp-tag{padding:2px 7px;border-radius:8px;font-size:12px;white-space:nowrap;flex-shrink:0;font-weight:600}
+.flbl{font-size:13px;font-weight:600;display:block;margin-bottom:5px;color:var(--color-text-primary)}
+.fsel,.ftxt{width:100%;font-family:var(--font-sans);font-size:14px;padding:8px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary)}
+.ftxt{min-height:76px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.sbtn{background:var(--kr);color:#fff;border:none;padding:9px 18px;border-radius:var(--border-radius-md);font-size:14px;cursor:pointer;font-family:var(--font-sans);display:flex;align-items:center;gap:6px;font-weight:500}
+.sbtn:hover{opacity:.9}
+.sbtn:disabled{opacity:.5;cursor:not-allowed}
+.smsg{padding:8px 13px;border-radius:var(--border-radius-md);font-size:13px;display:none;align-items:center;gap:6px;margin-top:8px}
+.smsg.ok{background:#e8f5e9;color:#1b5e20}
+.smsg.proc{background:#e3f2fd;color:#0d47a1}
+.idea-c{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:10px 13px;margin-bottom:7px}
+.idea-meta{font-size:12px;color:var(--color-text-secondary);margin-bottom:4px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.itag{color:#fff;padding:2px 7px;border-radius:8px;font-size:11px;font-weight:600}
+.log-ai-badge{background:#ede7f6;color:#4527a0;padding:2px 7px;border-radius:8px;font-size:11px;font-weight:600}
+.idea-txt{font-size:14px;line-height:1.55;color:var(--color-text-primary)}
+.log-ai-resp{font-size:13px;color:#4527a0;margin-top:6px;padding:6px 10px;background:#f3e5f5;border-radius:var(--border-radius-md);line-height:1.5;font-style:italic}
+.empty-log{font-size:14px;color:var(--color-text-secondary);padding:16px 0;text-align:center;font-style:italic}
+.hlbl{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--color-text-secondary);font-weight:700;margin-bottom:6px}
+.teamColors{--t-mkt:#1565c0;--t-prod:#2e7d32;--t-sales:#b71c1c;--t-sc:#e65100;--t-rnd:#6a1b9a;--t-fin:#00695c;--t-oth:#555}
+</style>
+
+<div class="teamColors" style="border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;background:var(--color-background-primary)">
+
+  <!-- HEADER -->
+  <div class="plt-hdr">
+    <div class="hdr-top">
+      <div class="hdr-logo">
+        <svg viewBox="0 0 646.3 205.9" style="height:26px;width:auto;display:block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KISS Beauty Group">
+          <rect fill="#ffffff" x="142.9" y="62.5" width="16.4" height="77"/>
+          <path fill="#ffffff" d="M226.6,93.3c-1.9-.3-7.5-1-13-1.6-4.9-.6-10-1.2-11.9-1.5-6.5-.9-9.6-2.9-9.7-6.5,0-1.5.6-2.9,1.9-4.3,3.2-3.4,10-5.5,17.7-5.5h.3c11.2.1,20.4,2.7,29.5,8.1l.4.3,6.5-11.8-.3-.3c-8.8-5.8-19.5-9.1-30.7-9.7-1.5-.1-2.9-.1-4.4-.1-10,0-19.2,2.2-25.1,6-5.5,3.1-11.8,9.9-11.7,18.3.3,7.8,4.7,17.7,24.2,20.2,2.2.3,7.1.7,11.4,1.2,2.8.3,5.3.4,6.6.7,0,0,0,0,0,0,4.6.6,18.6,2.1,18.7,9.6,0,1-.3,10.2-22.3,10.8h-1.5c-11.7,0-23.2-4-32.6-11.1l-.4-.3-6.6,12.7.3.3c12.2,8.7,24.8,12.7,40.3,12.7s2.4,0,3.7-.1c19.8-.7,33.2-9.4,34.8-22.9.9-5.6-.3-10.3-3.2-14.3-4.4-5.8-12.2-9.6-22.9-10.9Z"/>
+          <path fill="#ffffff" d="M312.6,93.3c-1.9-.3-7.5-1-13-1.6-4.9-.6-10-1.2-11.9-1.5-6.5-.9-9.6-2.9-9.7-6.5,0-1.5.6-2.9,1.9-4.3,3.2-3.4,10-5.5,17.7-5.5h.3c11.2.1,20.4,2.7,29.5,8.1l.4.3,6.5-11.8-.4-.3c-8.8-5.8-19.5-9.1-30.7-9.7-1.5-.1-2.9-.1-4.4-.1-10,0-19.2,2.2-25.1,6-5.5,3.1-11.8,9.9-11.7,18.3.3,7.8,4.7,17.7,24.2,20.2,2.2.3,7.1.7,11.4,1.2,2.8.3,5.3.4,6.6.7,0,0,0,0,0,0,4.6.6,18.6,2.1,18.7,9.6,0,1-.3,10.2-22.3,10.8h-1.5c-11.7,0-23.2-4-32.6-11.1l-.4-.3-6.6,12.7.3.3c12.2,8.7,24.6,12.7,40.3,12.7s2.4,0,3.7-.1c19.8-.7,33.2-9.4,34.8-22.9,1-5.6,0-10.3-3.1-14.3-4.3-5.8-12.2-9.6-22.9-10.9Z"/>
+          <path fill="#ffffff" d="M103.6,105.8c2.8-3.1,5.3-6.5,7.8-10,9.6-13.6,15.2-26.3,17.7-32.7,0,0,0,0,0,0l.3-.6h-16.7v.3c-2.8,6-7.4,15-14.2,24.5-9.7,13.7-21.2,24.2-34.4,31.3v-56h-16.1v78.9h.6c16.2-4.6,31-12.8,43.9-24.5,0,0,0,0,0,0l19.8,22.6h20.5l-29.3-33.6s0,0,0,0Z"/>
+          <path fill="#ffffff" d="M382.1,126.7h9.7v5.2c-2.1.8-4.4,1.2-6.8,1.2-7.6,0-12.2-3.8-12.2-10s4.5-10,11.9-10,6.4.8,9.5,2.6l.8.4,2.5-5.8-.6-.4c-3.5-2.2-7.7-3.3-12.4-3.3-11.6,0-19,6.4-19,16.4s7.4,16.2,19.3,16.2,10.4-1.3,14-3.9l.3-.2v-14.8h-16.9v6.2Z"/>
+          <path fill="#ffffff" d="M439.6,117.2c0-6.4-4.2-9.9-11.8-9.9h-20v31.6h7.3v-11.7h9.2l8.8,11.7h8.8l-9.3-12.4c4.5-1.3,6.9-4.5,6.9-9.3ZM427,120.9h-11.9v-7.5h11.9c4.6,0,5.2,2,5.2,3.8s-.6,3.8-5.2,3.8Z"/>
+          <path fill="#ffffff" d="M546.8,107.2h-19.1v31.6h7.3v-11h11.8c7.9,0,12.2-3.7,12.2-10.3s-4.5-10.3-12.2-10.3ZM546,121.7h-11v-8.3h11c4.9,0,5.6,2.2,5.6,4.1s-.6,4.2-5.6,4.2Z"/>
+          <path fill="#ffffff" d="M463.5,106.7c-11,0-18.4,6.6-18.4,16.3s7.4,16.3,18.4,16.3,18.4-6.6,18.4-16.3-7.4-16.3-18.4-16.3ZM463.5,133c-6.6,0-11-4-11-10s4.4-10,11-10,11,4,11,10-4.4,10-11,10Z"/>
+          <path fill="#ffffff" d="M512.4,126.2c0,4.7-2.7,6.8-8.7,6.8s-8.7-2.2-8.7-6.8v-18.9h-7.3v19.8c0,7.8,5.8,12.3,15.9,12.3s15.9-4.5,15.9-12.3v-19.8h-7.1v18.9Z"/>
+          <path fill="#ffffff" d="M395.1,78c2.4-1.4,3.7-3.6,3.7-6.6s-2-8.7-11.8-8.7h-19.8v31.6h20.5c10.1,0,12.2-4.9,12.2-9s-1.6-5.9-4.7-7.3ZM374.5,68.9h12.4c4.6,0,4.6,2.4,4.6,3.2,0,1.4-.5,3.2-4.7,3.2h-12.4v-6.4ZM387.5,88.1h-13v-6.7h13c4.5,0,5,1.9,5,3.3s-.5,3.4-5,3.4Z"/>
+          <path fill="#ffffff" d="M512.4,81.6c0,4.7-2.7,6.8-8.7,6.8s-8.7-2.2-8.7-6.8v-18.9h-7.3v19.8c0,7.8,5.8,12.3,15.9,12.3s15.9-4.5,15.9-12.3v-19.8h-7.1v18.9Z"/>
+          <polygon fill="#ffffff" points="538.9 94.3 546.2 94.3 546.2 68.9 558.6 68.9 558.6 62.7 526.4 62.7 526.4 68.9 538.9 68.9 538.9 94.3"/>
+          <polygon fill="#ffffff" points="589.2 62.7 579.8 73.7 570.4 62.7 561.1 62.7 576 80.1 576 94.3 583.3 94.3 583.3 80.1 598.2 62.7 589.2 62.7"/>
+          <polygon fill="#ffffff" points="437.9 88.1 415.1 88.1 415.1 81.5 434.8 81.5 434.8 75.3 415.1 75.3 415.1 68.9 437.9 68.9 437.9 62.7 407.8 62.7 407.8 94.3 437.9 94.3 437.9 88.1"/>
+          <path fill="#ffffff" d="M460.1,62.7l-15.5,31.6h7.8l3.4-7.2h15.2l3.4,7.2h8l-15.5-31.6h-6.8ZM458.7,81l4.7-10.1,4.7,10.1h-9.4Z"/>
+        </svg>
+      </div>
+      <div class="hdr-right">
+        <span class="iss-badge">W26 &nbsp;·&nbsp; Jun 22, 2026</span>
+      </div>
+    </div>
+    <div class="hdr-bottom">
+      <div>
+        <div class="hdr-title">Kiss Beauty Digest</div>
+        <div class="hdr-meta">Beauty Trend Radar Platform &nbsp;·&nbsp; Powered by DCOE</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <div style="background:rgba(255,255,255,.15);border-radius:8px;padding:6px 10px;text-align:center">
+          <div style="color:#fff;font-size:18px;font-weight:700">$8.2M</div>
+          <div style="color:rgba(255,255,255,.7);font-size:10px">Weekly sales</div>
+        </div>
+        <div style="background:rgba(255,255,255,.15);border-radius:8px;padding:6px 10px;text-align:center">
+          <div style="color:var(--kg);font-size:18px;font-weight:700">+142%</div>
+          <div style="color:rgba(255,255,255,.7);font-size:10px">NAIL COLOR WoW</div>
+        </div>
+        <div style="background:rgba(255,255,255,.15);border-radius:8px;padding:6px 10px;text-align:center">
+          <div style="color:#fff;font-size:18px;font-weight:700">42M+</div>
+          <div style="color:rgba(255,255,255,.7);font-size:10px">TikTok views</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="navs">
+    <button class="nt on" id="tab-trends" onclick="sw('trends')"><i class="ti ti-trending-up" aria-hidden="true"></i> Trends <span class="tab-count">16</span></button>
+    <button class="nt" id="tab-sales" onclick="sw('sales')"><i class="ti ti-chart-bar" aria-hidden="true"></i> Sales Data</button>
+    <button class="nt" id="tab-analysis" onclick="sw('analysis')"><i class="ti ti-bulb" aria-hidden="true"></i> AI Analysis</button>
+    <button class="nt" id="tab-feedback" onclick="sw('feedback')"><i class="ti ti-messages" aria-hidden="true"></i> Team Input <span class="tab-count" id="input-count">0</span></button>
+  </div>
+
+  <!-- TRENDS TAB -->
+  <div class="sec on" id="sec-trends">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div class="stitle" style="margin:0"><i class="ti ti-trending-up" aria-hidden="true"></i> W26 Beauty Trend Intelligence</div>
+      <button class="ai-btn" id="rbtn" onclick="refreshTrends()"><i class="ti ti-refresh" aria-hidden="true"></i> AI summary</button>
+    </div>
+
+    <div class="zone-hdr ext">
+      <div class="zone-icon ext"><i class="ti ti-world" aria-hidden="true"></i></div>
+      <div><div class="zone-label ext">Industry trends — US beauty market</div><div class="zone-sub">External signals from beauty media, social platforms & competitor activity. Not Kiss products.</div></div>
+      <span class="zone-badge ext">External</span>
+    </div>
+    <div class="hint"><i class="ti ti-hand-click" aria-hidden="true" style="font-size:15px;color:var(--kr)"></i> Click any trend item for full description, what it means for Kiss, and source links.</div>
+
+    <div class="tgrid">
+      <div class="tc">
+        <div class="tct"><i class="ti ti-sparkles" aria-hidden="true"></i> Nail — market demand</div>
+        <div class="ti" onclick="showT('pearl')"><span class="dot"></span><span class="ti-lbl">Pearl chrome & glazed finish — summer #1</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('pastel')"><span class="dot"></span><span class="ti-lbl">Translucent pastels with shimmer accent</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('3d')"><span class="dot"></span><span class="ti-lbl">3D micro details — pearls, droplets, florals</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('jelly')"><span class="dot"></span><span class="ti-lbl">Jelly & glazed donut finishes returning</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('square')"><span class="dot"></span><span class="ti-lbl">Short square shapes — practical luxury</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+      </div>
+      <div class="tc">
+        <div class="tct"><i class="ti ti-eye" aria-hidden="true"></i> Lash — market demand</div>
+        <div class="ti" onclick="showT('angel')"><span class="dot"></span><span class="ti-lbl">Angel lashes — ultra-fine wispy, 42M TikTok views</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('brown')"><span class="dot"></span><span class="ti-lbl">Brown & mocha tones over jet black</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('wet')"><span class="dot"></span><span class="ti-lbl">Wet look / glossy sealed spikes — viral</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('hybrid')"><span class="dot"></span><span class="ti-lbl">Hybrid wispy (classic + volume blend)</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('personal')"><span class="dot"></span><span class="ti-lbl">Personalized lash mapping by eye shape</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+      </div>
+      <div class="tc">
+        <div class="tct"><i class="ti ti-building-store" aria-hidden="true"></i> Competitor moves</div>
+        <div class="ti" onclick="showT('opi')"><span class="dot amb"></span><span class="ti-lbl">OPI: pearl chrome gel line — summer 2026</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('ardell')"><span class="dot amb"></span><span class="ti-lbl">Ardell: wispy SKU expansion at ULTA</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('essie')"><span class="dot amb"></span><span class="ti-lbl">Essie: translucent pastels push at Target</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('sally')"><span class="dot amb"></span><span class="ti-lbl">Sally Beauty: Gel-at-home kit heavy promo</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+      </div>
+      <div class="tc">
+        <div class="tct"><i class="ti ti-brand-tiktok" aria-hidden="true"></i> Social signals</div>
+        <div class="ti" onclick="showT('angel_tt')"><span class="dot"></span><span class="ti-lbl">#AngelWingLashes — 42M+ TikTok views W26</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('glazed_tt')"><span class="dot"></span><span class="ti-lbl">#GlazedNails — top tag, Instagram Reels</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('mermaid')"><span class="dot"></span><span class="ti-lbl">#MermaidChrome — 18M views, accelerating</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('pressonpin')"><span class="dot"></span><span class="ti-lbl">Press-on nail content +34% YoY Pinterest</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+      </div>
+    </div>
+
+    <div class="popup-area" id="trend-popup">
+      <div class="popup-hdr">
+        <span class="popup-title" id="pt-title"></span>
+        <button class="popup-close" onclick="closePopup()">x</button>
+      </div>
+      <div class="popup-body" id="pt-body"></div>
+    </div>
+
+    <div id="ai-trend-out" style="display:none;margin-top:12px">
+      <div class="divider"></div>
+      <div class="stitle"><i class="ti ti-robot" aria-hidden="true"></i> AI-generated trend summary</div>
+      <div class="ao" id="ai-trend-txt"></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="zone-hdr int">
+      <div class="zone-icon int"><i class="ti ti-box" aria-hidden="true"></i></div>
+      <div><div class="zone-label int">Our products — Kiss Beauty Group alignment</div><div class="zone-sub">How our key lines fit each industry trend. Based on W26 Snowflake sales data. Hover ? for reasoning.</div></div>
+      <span class="zone-badge int">Internal</span>
+    </div>
+    <div class="how-box">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      <div class="how-text"><strong>How labels are set:</strong> Strong / Moderate / Gap reflects (1) whether our SKUs directly address the trend and (2) what W26 Snowflake sales data signals. Hover <span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:var(--color-background-secondary);border:1px solid var(--color-border-secondary);font-size:10px;font-weight:700">?</span> on any card for specific data reasoning. Submit team context in Team Input to update cards in real time.</div>
+    </div>
+    <div class="fit-grid">
+      <div class="fit-card" id="card-gel">
+        <div class="fit-trend"><i class="ti ti-trending-up" aria-hidden="true"></i> Pearl chrome gel</div>
+        <div class="fit-product">Kiss NY Gel Pro / RK One Step Gel</div>
+        <div class="fit-status">
+          <span class="fit-chip chip-md" id="chip-gel"><i class="ti ti-alert-circle" aria-hidden="true" style="font-size:12px"></i> Moderate fit</span>
+          <div class="tip-wrap"><span class="hover-q">?</span>
+            <div class="tip" id="tip-gel"><div class="tip-title">Based on W26 Snowflake data</div><div class="tip-row"><span class="tip-dot grn"></span><span>NAIL COLOR +142% WoW — gel demand real and growing</span></div><div class="tip-row"><span class="tip-dot grn"></span><span>RK One Step Gel & Kiss NY Gel Pro are the top-performing SKUs</span></div><div class="tip-row"><span class="tip-dot amb"></span><span>Pearl chrome trend is #1 but specific SKU coverage vs. competitors needs team validation</span></div><div class="tip-note">Awaiting product team input to confirm SKU details</div></div>
+          </div>
+        </div>
+        <div class="fit-sig" id="sig-gel">NAIL COLOR <strong>+142% WoW</strong>. Pearl chrome SKU coverage — team input needed.</div>
+        <div class="ai-upd" id="upd-gel" style="display:none"><i class="ti ti-loader" aria-hidden="true"></i> AI updating card...</div>
+      </div>
+      <div class="fit-card" id="card-presson">
+        <div class="fit-trend"><i class="ti ti-trending-up" aria-hidden="true"></i> Press-on nails</div>
+        <div class="fit-product">imPRESS Press-On Nails & Falsies</div>
+        <div class="fit-status">
+          <span class="fit-chip chip-hi" id="chip-presson"><i class="ti ti-check" aria-hidden="true" style="font-size:12px"></i> Strong fit</span>
+          <div class="tip-wrap"><span class="hover-q">?</span>
+            <div class="tip" id="tip-presson"><div class="tip-title">Based on W26 Snowflake data</div><div class="tip-row"><span class="tip-dot grn"></span><span>imPRESS Refills +6.4% WoW — real demand conversion happening</span></div><div class="tip-row"><span class="tip-dot grn"></span><span>Pinterest press-on content +34% YoY — strong purchase-intent signal (2-4 wk lag)</span></div><div class="tip-row"><span class="tip-dot grn"></span><span>imPRESS is the market leader in press-on nails category</span></div><div class="tip-note">Source: W26 Snowflake · imPRESS Refills $51K</div></div>
+          </div>
+        </div>
+        <div class="fit-sig" id="sig-presson">imPRESS Refills <strong>+6.4% WoW</strong>. Pinterest <strong>+34% YoY</strong>. Market leader.</div>
+        <div class="ai-upd" id="upd-presson" style="display:none"><i class="ti ti-loader" aria-hidden="true"></i> AI updating card...</div>
+      </div>
+      <div class="fit-card" id="card-falscara">
+        <div class="fit-trend"><i class="ti ti-trending-up" aria-hidden="true"></i> Angel / wispy lashes</div>
+        <div class="fit-product">KS Falscara + imPRESS Falsies</div>
+        <div class="fit-status">
+          <span class="fit-chip chip-hi" id="chip-falscara"><i class="ti ti-check" aria-hidden="true" style="font-size:12px"></i> Strong fit</span>
+          <div class="tip-wrap"><span class="hover-q">?</span>
+            <div class="tip" id="tip-falscara"><div class="tip-title">Based on W26 Snowflake data</div><div class="tip-row"><span class="tip-dot grn"></span><span>Falscara Bond & Seal is #1 EYELASH product at $71.6K W26</span></div><div class="tip-row"><span class="tip-dot grn"></span><span>Falscara's wispy natural design directly matches angel lash aesthetic</span></div><div class="tip-row"><span class="tip-dot amb"></span><span>EYELASH -31.7% WoW overall — context from sales team needed</span></div><div class="tip-note">Source: W26 Snowflake · Falscara $71.6K · #AngelWingLashes 42M views</div></div>
+          </div>
+        </div>
+        <div class="fit-sig" id="sig-falscara">Falscara <strong>#1 EYELASH</strong> ($71.6K). EYELASH -31.7% WoW context needed.</div>
+        <div class="ai-upd" id="upd-falscara" style="display:none"><i class="ti ti-loader" aria-hidden="true"></i> AI updating card...</div>
+      </div>
+      <div class="fit-card" id="card-brownlash">
+        <div class="fit-trend"><i class="ti ti-trending-up" aria-hidden="true"></i> Brown & mocha lash tones</div>
+        <div class="fit-product">KS Lash Faux Mink / Blowout Lash</div>
+        <div class="fit-status">
+          <span class="fit-chip chip-md" id="chip-brownlash"><i class="ti ti-alert-circle" aria-hidden="true" style="font-size:12px"></i> Moderate fit</span>
+          <div class="tip-wrap"><span class="hover-q">?</span>
+            <div class="tip" id="tip-brownlash"><div class="tip-title">Based on W26 Snowflake data</div><div class="tip-row"><span class="tip-dot grn"></span><span>Faux Mink 3D at $30K, Blowout Lash at $34K — category present</span></div><div class="tip-row"><span class="tip-dot amb"></span><span>Brown/mocha specific SKU count needs product team validation</span></div><div class="tip-row"><span class="tip-dot amb"></span><span>Ardell expanding brown SKUs at ULTA — our #1 lash channel ($980K)</span></div><div class="tip-note">Awaiting product team input on brown/mocha SKU availability</div></div>
+          </div>
+        </div>
+        <div class="fit-sig" id="sig-brownlash">Category present ($34K). <strong>Brown/mocha SKU count</strong> — team input needed.</div>
+        <div class="ai-upd" id="upd-brownlash" style="display:none"><i class="ti ti-loader" aria-hidden="true"></i> AI updating card...</div>
+      </div>
+      <div class="fit-card" id="card-glue">
+        <div class="fit-trend"><i class="ti ti-trending-up" aria-hidden="true"></i> Nail adhesive demand</div>
+        <div class="fit-product">Kiss Powerflex Glue / Power Glue</div>
+        <div class="fit-status">
+          <span class="fit-chip chip-hi" id="chip-glue"><i class="ti ti-check" aria-hidden="true" style="font-size:12px"></i> Strong fit</span>
+          <div class="tip-wrap"><span class="hover-q">?</span>
+            <div class="tip" id="tip-glue"><div class="tip-title">Based on W26 Snowflake data</div><div class="tip-row"><span class="tip-dot grn"></span><span>Powerflex Glue NAILS #2 at $108K, 338 unique customers</span></div><div class="tip-row"><span class="tip-dot grn"></span><span>Power Glue Brush-On NAILS #4 at $70K, 158 customers</span></div><div class="tip-row"><span class="tip-dot grn"></span><span>Press-on boom directly drives adhesive co-purchase demand</span></div><div class="tip-note">Source: W26 Snowflake · Powerflex $108K · Power Glue $70K</div></div>
+          </div>
+        </div>
+        <div class="fit-sig" id="sig-glue">Powerflex <strong>NAILS #2</strong> $108K, 338 accounts. Power Glue $70K.</div>
+        <div class="ai-upd" id="upd-glue" style="display:none"><i class="ti ti-loader" aria-hidden="true"></i> AI updating card...</div>
+      </div>
+      <div class="fit-card" id="card-lipoil">
+        <div class="fit-trend"><i class="ti ti-trending-up" aria-hidden="true"></i> Lip oil trend</div>
+        <div class="fit-product">RK Lip Oil Box Set (48pc)</div>
+        <div class="fit-status">
+          <span class="fit-chip chip-hi" id="chip-lipoil"><i class="ti ti-check" aria-hidden="true" style="font-size:12px"></i> Strong fit</span>
+          <div class="tip-wrap"><span class="hover-q">?</span>
+            <div class="tip" id="tip-lipoil"><div class="tip-title">Based on W26 Snowflake data</div><div class="tip-row"><span class="tip-dot grn"></span><span>RK Lip Oil Clear COSMETICS #1 at $42K W26</span></div><div class="tip-row"><span class="tip-dot grn"></span><span>4 new Lip Oil SKUs launched at +405% WoW — strong momentum</span></div><div class="tip-row"><span class="tip-dot grn"></span><span>257 unique customers — widest COSMETICS distribution this week</span></div><div class="tip-note">Source: W26 Snowflake · RK Lip Oil $42K · 4 new SKUs +405%</div></div>
+          </div>
+        </div>
+        <div class="fit-sig" id="sig-lipoil">RK Lip Oil <strong>COSMETICS #1</strong> ($42K). 4 new SKUs <strong>+405% WoW</strong>.</div>
+        <div class="ai-upd" id="upd-lipoil" style="display:none"><i class="ti ti-loader" aria-hidden="true"></i> AI updating card...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SALES TAB -->
+  <div class="sec" id="sec-sales">
+    <div class="notebar"><i class="ti ti-database" aria-hidden="true" style="font-size:15px;flex-shrink:0"></i><span>Demo data (Snowflake schema) &nbsp;·&nbsp; Domestic USD &nbsp;·&nbsp; Company codes 1000, 1100, 1300, 1400, 1900 &nbsp;·&nbsp; W26 Jun 22 2026</span></div>
+    <div class="kgrid">
+      <div class="kc"><div class="klbl">Weekly revenue</div><div class="kval">$8.2M</div><div class="ksub">17 product groups</div></div>
+      <div class="kc"><div class="klbl">Active SKUs</div><div class="kval">3,900+</div><div class="ksub">This week</div></div>
+      <div class="kc"><div class="klbl">Retail accounts</div><div class="kval">20+</div><div class="ksub">CVS · Amazon · ULTA</div></div>
+      <div class="kc"><div class="klbl">Analyst time saved</div><div class="kval">~28 hrs</div><div class="ksub">7 teams × 4 hrs/week</div></div>
+    </div>
+    <div class="stitle"><i class="ti ti-chart-bar" aria-hidden="true"></i> Product group performance</div>
+    <div style="margin-bottom:16px">
+      <div class="brow"><span class="blbl">NAILS</span><div class="btrk"><div class="bfill" style="width:100%"></div></div><span class="bval">$3.85M</span><span class="bwow" style="color:#c62828">-22.4%</span></div>
+      <div class="brow"><span class="blbl">EYELASH</span><div class="btrk"><div class="bfill" style="width:48%"></div></div><span class="bval">$1.92M</span><span class="bwow" style="color:#c62828">-31.7%</span></div>
+      <div class="brow"><span class="blbl">COSMETICS</span><div class="btrk"><div class="bfill" style="width:12%"></div></div><span class="bval">$612K</span><span class="bwow" style="color:#c62828">-19.8%</span></div>
+      <div class="brow"><span class="blbl">NAIL COLOR</span><div class="btrk"><div class="bfill" style="width:2%;background:#2e7d32"></div></div><span class="bval">$134K</span><span class="bwow" style="color:#2e7d32">+142%</span></div>
+      <div class="brow"><span class="blbl">HAIR ACC.</span><div class="btrk"><div class="bfill" style="width:17%"></div></div><span class="bval">$701K</span><span class="bwow" style="color:#c62828">-28.3%</span></div>
+    </div>
+    <div class="stitle"><i class="ti ti-package" aria-hidden="true"></i> Top products by group</div>
+    <select class="fsel" id="gsel" onchange="showTop()" style="width:190px;margin-bottom:10px;font-size:13px">
+      <option value="nails">NAILS</option><option value="eyelash">EYELASH</option><option value="nailcolor">NAIL COLOR</option><option value="cosmetics">COSMETICS</option>
+    </select>
+    <div class="t3g" id="t3cards"></div>
+    <div class="divider"></div>
+    <div class="stitle"><i class="ti ti-building-store" aria-hidden="true"></i> Top retail accounts — W26</div>
+    <table class="dtbl">
+      <thead><tr><th style="width:35%">Account</th><th style="width:18%">Revenue</th><th style="width:35%">Key category</th><th style="width:12%">DCs</th></tr></thead>
+      <tbody>
+        <tr><td><span class="ctag ch-c">CVS</span>3 Distribution Centers</td><td><strong>$4.71M</strong></td><td>NAILS dominant</td><td>3</td></tr>
+        <tr><td><span class="ctag ch-a">AMZ</span>Amazon FBA + DCs</td><td><strong>$4.42M</strong></td><td>17 product groups</td><td>5</td></tr>
+        <tr><td><span class="ctag ch-w">WAL</span>Walgreens</td><td><strong>$3.58M</strong></td><td>Broad portfolio</td><td>4</td></tr>
+        <tr><td>H.E. Butt (HEB)</td><td><strong>$2.39M</strong></td><td>NAILS + EYELASH</td><td>1</td></tr>
+        <tr><td><span class="ctag ch-u">ULTA</span>DC Fresno</td><td><strong>$980K</strong></td><td>EYELASH #1 channel</td><td>1</td></tr>
+        <tr><td><span class="ctag ch-s">SAL</span>Sally Beauty (3 DCs)</td><td><strong>$267K</strong></td><td>NAIL COLOR only</td><td>3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- AI ANALYSIS TAB -->
+  <div class="sec" id="sec-analysis">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div class="stitle" style="margin:0"><i class="ti ti-bulb" aria-hidden="true"></i> Trend x product competitiveness</div>
+      <button class="ai-btn" id="abtn" onclick="runAnalysis()"><i class="ti ti-robot" aria-hidden="true"></i> Generate analysis</button>
+    </div>
+    <div class="notebar"><i class="ti ti-alert-circle" aria-hidden="true" style="font-size:15px;flex-shrink:0;margin-top:1px"></i><span>AI flags gaps and signals from data. Teams add the "why" in Team Input — AI then re-evaluates product cards in real time.</span></div>
+    <div class="gc"><div class="gic op"><i class="ti ti-arrow-up-right" aria-hidden="true"></i></div><div class="gb"><div class="gt">Pearl chrome gel — confirm our SKU coverage</div><div class="gd">Pearl chrome is reported as the top trending nail finish this season (per beauty media). Our NAIL COLOR line is +142% WoW in Snowflake — real demand. What we don't have in our data: how many of our existing SKUs are pearl-chrome shades. Product team confirmation would turn this from "likely opportunity" into a sized one.</div></div><span class="gbdg bop">Needs team input</span></div>
+    <div class="gc"><div class="gic op"><i class="ti ti-arrow-up-right" aria-hidden="true"></i></div><div class="gb"><div class="gt">Brown lash tones — check Sally Beauty as a channel</div><div class="gd">Brown & mocha lash tones are reported as the #2 lash trend. Our W26 data shows Sally Beauty among our top NAIL COLOR accounts, but we have not confirmed whether they currently stock any of our EYELASH SKUs. Worth a quick check with the Sales team before treating this as a gap.</div></div><span class="gbdg bop">Needs team input</span></div>
+    <div class="gc"><div class="gic rk"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div><div class="gb"><div class="gt">EYELASH WoW -31.7% — context needed from Sales/Supply Chain</div><div class="gd">AI cannot determine if this is PO timing, demand drop, or prior-week spike correction. Please add context in Team Input tab — it will update the Falscara alignment card instantly.</div></div><span class="gbdg brk">Needs context</span></div>
+    <div class="gc"><div class="gic op"><i class="ti ti-arrow-up-right" aria-hidden="true"></i></div><div class="gb"><div class="gt">Press-on content +34% Pinterest — imPRESS marketing window</div><div class="gd">Pinterest is a 2-4 week purchase-intent signal. imPRESS Refills already +6.4% WoW confirming conversion. Increasing Pinterest content spend now would capture the top of the funnel while intent is at its highest.</div></div><span class="gbdg bop">Opportunity</span></div>
+    <div class="divider"></div>
+    <div class="stitle"><i class="ti ti-robot" aria-hidden="true"></i> AI product recommendations</div>
+    <div class="ao" id="ai-a-txt">Click "Generate analysis" above for AI-powered product and marketing recommendations based on W26 Snowflake data and this week's trend gaps.</div>
+  </div>
+
+  <!-- TEAM INPUT TAB -->
+  <div class="sec" id="sec-feedback">
+    <div class="stitle"><i class="ti ti-messages" aria-hidden="true"></i> Why your input matters</div>
+    <div class="imp-grid">
+      <div class="imp-card hi">
+        <div class="imp-icon"><i class="ti ti-robot" aria-hidden="true"></i></div>
+        <div class="imp-title">AI sees numbers, not stories</div>
+        <div class="imp-desc">AI flagged EYELASH -31.7% as a risk — but it might be a large Target PO from last week. Your context turns a false alarm into real insight that updates the card instantly.</div>
+      </div>
+      <div class="imp-card">
+        <div class="imp-icon"><i class="ti ti-news" aria-hidden="true"></i></div>
+        <div class="imp-title">Your idea in next Monday's digest</div>
+        <div class="imp-desc">DCOE reviews submissions every Friday. Strong ideas appear in the following Monday's digest, credited to your team by name — read company-wide.</div>
+      </div>
+      <div class="imp-card">
+        <div class="imp-icon"><i class="ti ti-rocket" aria-hidden="true"></i></div>
+        <div class="imp-title">Ideas reach R&D and leadership</div>
+        <div class="imp-desc">Top ideas are shared with Marketing, R&D, and Sales leadership — giving your team direct influence on product and go-to-market strategy.</div>
+      </div>
+    </div>
+    <div class="flw-wrap">
+      <div class="flw-title"><i class="ti ti-route" aria-hidden="true"></i> How your input flows into the digest</div>
+      <div class="flw-steps">
+        <div class="flw-step"><div class="flw-icon s1"><i class="ti ti-pencil" aria-hidden="true"></i></div><div class="flw-lbl">You submit</div><div class="flw-sub">Context, idea or correction</div></div>
+        <div class="flw-step"><div class="flw-icon s2"><i class="ti ti-robot" aria-hidden="true"></i></div><div class="flw-lbl">AI re-evaluates</div><div class="flw-sub">Card updates instantly</div></div>
+        <div class="flw-step"><div class="flw-icon s3"><i class="ti ti-filter" aria-hidden="true"></i></div><div class="flw-lbl">DCOE reviews</div><div class="flw-sub">Every Friday</div></div>
+        <div class="flw-step"><div class="flw-icon s4"><i class="ti ti-mail" aria-hidden="true"></i></div><div class="flw-lbl">Published Monday</div><div class="flw-sub">Credited to your team</div></div>
+        <div class="flw-step"><div class="flw-icon s5"><i class="ti ti-chart-line" aria-hidden="true"></i></div><div class="flw-lbl">Leadership sees it</div><div class="flw-sub">Marketing & R&D</div></div>
+      </div>
+    </div>
+    <div class="hlbl">How submissions appear in next week's digest</div>
+    <div class="dp">
+      <div class="dp-hdr"><span>Kiss Beauty Digest — next week's preview</span><span style="opacity:.7;font-size:12px">W27, Jun 29 2026</span></div>
+      <div class="dp-body">
+        <div class="dp-row"><span class="dp-tag" style="background:#e3f2fd;color:#0d47a1">Sales</span><span>EYELASH -31.7% was a prior-week Target PO spike — not a demand drop. W27 expected to normalize.</span></div>
+        <div class="dp-row"><span class="dp-tag" style="background:#fff3e0;color:#bf360c">Marketing</span><span>imPRESS x Pinterest creator push targeting #GlazedNails audience (content +34% YoY).</span></div>
+        <div class="dp-row"><span class="dp-tag" style="background:#e8f5e9;color:#1b5e20">R&D idea</span><span>Pearl chrome gel topcoat SKU — top trending finish per beauty media, NAIL COLOR +142% WoW. Product team: confirm if this gap exists before fast-tracking.</span></div>
+        <div class="dp-row"><span class="dp-tag" style="background:#ede7f6;color:#4527a0">Your idea</span><span style="color:var(--color-text-secondary);font-style:italic">Your submission this week will appear here</span></div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="stitle"><i class="ti ti-send" aria-hidden="true"></i> Submit for next week (W27)</div>
+    <div class="form-row">
+      <div><label class="flbl">Your team</label>
+        <select class="fsel" id="tsel">
+          <option value="Marketing">Marketing</option><option value="Product Development">Product Development</option>
+          <option value="Sales">Sales</option><option value="Supply Chain">Supply Chain</option>
+          <option value="R&D">R&D</option><option value="Finance">Finance</option><option value="Other">Other</option>
+        </select>
+      </div>
+      <div><label class="flbl">Related product card</label>
+        <select class="fsel" id="csel">
+          <option value="gel">Kiss NY Gel Pro / RK One Step Gel</option>
+          <option value="presson">imPRESS Press-On Nails & Falsies</option>
+          <option value="falscara">KS Falscara + imPRESS Falsies</option>
+          <option value="brownlash">KS Lash Faux Mink / Blowout Lash</option>
+          <option value="glue">Kiss Powerflex Glue / Power Glue</option>
+          <option value="lipoil">RK Lip Oil Box Set</option>
+          <option value="general">General (no specific card)</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-bottom:10px">
+      <label class="flbl">Your context or correction</label>
+      <textarea class="ftxt" id="ftxt" placeholder="e.g. EYELASH -31.7% is because prior week had a large Target reorder — not a real trend shift. Falscara is still our strongest line at ULTA."></textarea>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <button class="sbtn" id="sbtn" onclick="submitFb()"><i class="ti ti-send" aria-hidden="true"></i> Submit & update card</button>
+      <div class="smsg proc" id="smsg-proc"><i class="ti ti-loader" aria-hidden="true"></i> Claude AI is re-evaluating the card...</div>
+      <div class="smsg ok" id="smsg-ok"><i class="ti ti-check" aria-hidden="true"></i> Card updated with your input.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="stitle"><i class="ti ti-list" aria-hidden="true"></i> Submitted this week</div>
+    <div id="idlist"><div class="empty-log" id="empty-msg">No submissions yet this week. Be the first to add context above.</div></div>
+  </div>
+  <div style="border-top:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);padding:12px 20px;display:flex;align-items:flex-start;gap:8px">
+    <i class="ti ti-info-circle" aria-hidden="true" style="font-size:15px;color:var(--color-text-secondary);flex-shrink:0;margin-top:1px"></i>
+    <div style="font-size:12px;line-height:1.5;color:var(--color-text-secondary)">All sales figures, percentages, and revenue numbers on this page are randomized placeholder values, not real Kiss Beauty Group data. For the 2026 AI Awards submission, real Snowflake sales figures were replaced with dummy numbers before this demo was made publicly accessible, for data security reasons. Product names, product groups, customer/channel names, and external trend data are unchanged from the original.</div>
+  </div>
+</div>
+
+<script>
+const TC={Marketing:'#1565c0','Product Development':'#2e7d32',Sales:'#b71c1c','Supply Chain':'#e65100','R&D':'#6a1b9a',Finance:'#00695c',Other:'#555'};
+const CN={gel:'Kiss NY Gel Pro / RK One Step Gel',presson:'imPRESS Press-On Nails & Falsies',falscara:'KS Falscara + imPRESS Falsies',brownlash:'KS Lash Faux Mink / Blowout Lash',glue:'Kiss Powerflex Glue / Power Glue',lipoil:'RK Lip Oil Box Set',general:'General'};
+const CM={gel:{trend:'Pearl chrome gel',data:'NAIL COLOR +142% WoW ($134K). RK One Step Gel & Kiss NY Gel Pro top SKUs. 149 unique customers at Sally Beauty.'},presson:{trend:'Press-on nails',data:'imPRESS Refills #2 EYELASH $51K +6.4% WoW. Pinterest press-on +34% YoY.'},falscara:{trend:'Angel/wispy lashes',data:'Falscara Bond & Seal #1 EYELASH $71.6K -16.9% WoW. EYELASH total $1.92M -31.7% WoW. 26 unique customers.'},brownlash:{trend:'Brown/mocha lash tones',data:'Faux Mink 3D $30K -6.3% WoW. Blowout Lash Multi Pack $34K -14.1% WoW.'},glue:{trend:'Nail adhesive demand',data:'Powerflex Glue #2 NAILS $108K 338 customers. Power Glue Brush-On #4 $70K 158 customers.'},lipoil:{trend:'Lip oil trend',data:'RK Lip Oil Clear #1 COSMETICS $42K. 4 new SKUs +405% WoW 149 customers each.'}};
+const TR={
+  pearl:{title:'Pearl chrome & glazed finish',desc:'Nails dipped in liquid satin. Pearl or chrome powder applied over a sheer nude base creates a soft luminous glow — not mirror-metallic, but "your nails but glowing." Made iconic by Hailey Bieber\'s glazed donut nails in 2022, evolved into a more opaque jewellery-like finish for 2026. Nail artist Prince (Marie Claire) named this the single finish to dominate June 2026.',insight:'Confirmed in our data: Gel line (NAIL COLOR +142% WoW) is growing fast this week. Not yet confirmed: how many of those SKUs are actually pearl-chrome shades versus other gel finishes — Snowflake tracks revenue, not shade-level detail. Product team input would tell us if this trend is being captured or if it is just general gel demand.',tags:[{t:'#1 trending nail finish',c:'hot'},{t:'Summer 2026 must-have',c:'new'},{t:'#GlazedNails 42M TikTok',c:'vol'}],stats:[{v:'42M+',l:'TikTok views'},{v:'#1',l:'June 2026 finish'},{v:'+142%',l:'Our Gel WoW'}],links:[{s:'Marie Claire',t:'June 2026 nail trends — pearl chrome dominates',u:'https://www.marieclaire.com/beauty/nails/june-2026-nail-trends/'},{s:'NAILSAMI',t:'Chrome vs glazed donut nails guide',u:'https://nailsami.com/blogs/guides/chrome-vs-glazed-donut-nails'}]},
+  pastel:{title:'Translucent pastels with shimmer',desc:'Soft pastels — coastal peach, lavender, mint, blush — made translucent so the natural nail shows through, finished with micro-pearl shimmer topcoat. The watercolor-on-nails effect. Fits both "quiet luxury" and "coastal summer" aesthetics, making it uniquely versatile across demographics and occasions.',insight:'Our NAIL COLOR line carries pastels but the translucent shimmer finish is a specific formulation request that may not be fully covered. Competitor Essie is pushing this at Target. Marketing opportunity to highlight any existing translucent SKUs before Essie captures shelf mindshare.',tags:[{t:'Coastal summer aesthetic',c:'new'},{t:'Quiet luxury fit',c:'hot'},{t:'All demographics',c:'vol'}],stats:[{v:'Top 3',l:'Summer 2026'},{v:'All ages',l:'Appeal'},{v:'High',l:'Repeat purchase'}],links:[{s:'Marie Claire',t:'Summer 2026 nail trends',u:'https://www.marieclaire.com/beauty/nails/summer-2026-nail-trends/'},{s:'Who What Wear',t:'7 nail trends all summer 2026',u:'https://www.whowhatwear.com/beauty/nails/summer-2026-nail-trends'}]},
+  '3d':{title:'3D micro details — pearls & droplets',desc:'Tiny raised elements — micro pearls, clear resin droplets, sculpted florals, crystals — placed on 1-3 nails as accent. Nail artist Prince reports clients asking for "lots of small 3D details." Playful, luxurious, and photographs beautifully — exactly why it drives social virality.',insight:'Primarily a nail art supply trend. Benefits our nail glue and adhesive line (Powerflex Glue) as consumers use more products to apply 3D elements at home. Worth flagging to marketing as a content angle for imPRESS creative — "create the 3D look with imPRESS."',tags:[{t:'High social shareability',c:'hot'},{t:'Nail art upsell',c:'new'},{t:'Micro luxury',c:'vol'}],stats:[{v:'Top',l:'Instagram look'},{v:'+34%',l:'Nail art content YoY'},{v:'June #1',l:'Client request'}],links:[{s:'Marie Claire',t:'June 2026 nail trends — 3D details',u:'https://www.marieclaire.com/beauty/nails/june-2026-nail-trends/'}]},
+  jelly:{title:'Jelly & glazed donut finishes',desc:'Jelly nails use a translucent, gel-like polish so the nail looks like clear candy — see-through but glossy. Glazed donut variant: sheer milky base + pearl chrome = freshly glazed nails. Nail artist Zola Ganzorigt: "the look of summer 2026." Photographs vividly in sunlight which drives social sharing.',insight:'Jelly nails are a gel formulation trend — our Gel Pro line and RK One Step Gel are directly positioned here. The +142% WoW surge in NAIL COLOR may partly reflect consumers finding our gel products as their at-home jelly nail solution. Sally Beauty promoting gel kits amplifies this.',tags:[{t:'Hailey Bieber origin',c:'hot'},{t:'Photo-perfect sunlight',c:'new'},{t:'#JellyNails viral',c:'vol'}],stats:[{v:'2022-2026',l:'4-year staying power'},{v:'Top',l:'Pinterest saves'},{v:'$45-65',l:'Avg salon service'}],links:[{s:'Marie Claire',t:'Summer 2026 — glazed jelly nails',u:'https://www.marieclaire.com/beauty/nails/summer-2026-nail-trends/'},{s:'NAILSAMI',t:'Chrome vs glazed donut guide',u:'https://nailsami.com/blogs/guides/chrome-vs-glazed-donut-nails'}]},
+  square:{title:'Short square shapes — practical luxury',desc:'Short, blunt-tipped square nails back as the 2026 dominant silhouette. The squoval (square + oval hybrid) is the top salon booking. Sturdy and works for all lifestyles, while giving chrome and glazed finishes maximum surface area to catch light. Reflects the shift toward practical luxury.',insight:'This is a nail shape trend that benefits our press-on nail line (imPRESS). If our current imPRESS shapes skew toward almond or coffin, a square/squoval shape addition could directly capture this demand. Product team: what is our current shape distribution in imPRESS?',tags:[{t:'Practical luxury',c:'hot'},{t:'Squoval = top booking',c:'new'},{t:'All demographics',c:'vol'}],stats:[{v:'#1',l:'Salon silhouette'},{v:'Squoval',l:'Top booking'},{v:'2026',l:'Breakout year'}],links:[{s:'Marie Claire',t:'Summer 2026 — short square shapes',u:'https://www.marieclaire.com/beauty/nails/summer-2026-nail-trends/'}]},
+  angel:{title:'Angel lashes — ultra-fine wispy',desc:'Ultra-fine lash extensions (0.03-0.05mm) applied as closed fans creating delicate wispy spikes. Volume without weight — a bright open-eyed look that feels angelic. Viral on TikTok under #AngelWingLashes and #SireneEyes. Popular because it suits everyday wear, dramatically expanding the addressable market.',insight:'Falscara Bond & Seal is the #1 EYELASH product at $71.6K — and its wispy, natural design is exactly what angel lash clients want. The EYELASH -31.7% overall may be masking strong underlying demand for specific SKUs. Sales team context on the WoW drop is critical this week.',tags:[{t:'#AngelWingLashes viral',c:'hot'},{t:'42M+ TikTok views',c:'vol'},{t:'Everyday wear',c:'new'}],stats:[{v:'42M+',l:'TikTok views W26'},{v:'0.03mm',l:'Ultra-fine'},{v:'Everyday',l:'Wear occasion'}],links:[{s:'Lashvee',t:'2026 TikTok eyelash trends — Angel Lashes',u:'https://lashvee.com/2026-tiktok-eyelash-extension-trends/'},{s:'The Lash Lounge',t:'Hottest lash trends 2026',u:'https://www.thelashlounge.com/blog/lash-extensions-inspo-the-hottest-lash-trends-in-2026/'}]},
+  brown:{title:'Brown & mocha lash tones',desc:'Consumers replacing jet-black with mocha, espresso, and dark brown tones that blend with hair color and skin tone. Result is "your lashes but better" — natural-looking definition without harsh black contrast. Directly aligned with 2026 "clean girl" and "soft luxury" aesthetics. Now one of the top requests at US lash salons.',insight:'Faux Mink and Blowout Lash are our strip lash SKUs in this category — but the specific brown/mocha color SKU count is unknown from Snowflake data alone. Ardell is already moving into this at ULTA (our #1 lash channel at $980K) — speed matters here.',tags:[{t:'"Clean girl" aesthetic',c:'hot'},{t:'"Your lashes but better"',c:'new'},{t:'Top salon request',c:'vol'}],stats:[{v:'#1',l:'2026 color shift'},{v:'Mocha/espresso',l:'Top shades'},{v:'Natural',l:'Look goal'}],links:[{s:'Lii Lash',t:'Hottest lash trends 2026 — brown extensions',u:'https://liilash.com/blogs/knowledge/the-hottest-lash-trends-in-2026-the-styles-every-lash-artist-client-is-asking-for'},{s:'Megabeautylashes',t:'Lash extension trends 2026',u:'https://www.megabeautylashes.com/eyelash-extension-trend-2026.html'}]},
+  wet:{title:'Wet look / glossy sealed spikes',desc:'Extensions sealed with conditioning sealant to create a "just out of water" glossy finish. Individual lash fans become distinct glossy spikes rather than blending softly. Bold, editorial, photogenic. Popular on TikTok and Instagram. Requires a specific sealant product as a finishing step — a salon premium upsell.',insight:'This is a professional salon technique trend. However, Falscara Bond & Seal could be positioned as the at-home wet-look solution — "the wet lash look at home with Falscara." A content play that costs nothing but repositions an existing product.',tags:[{t:'High-fashion editorial',c:'hot'},{t:'TikTok photogenic',c:'vol'},{t:'Salon premium upsell',c:'new'}],stats:[{v:'Top',l:'Salon upsell'},{v:'High',l:'Social shares'},{v:'Sealant',l:'Key product'}],links:[{s:'Lii Lash',t:'Wet lashes — 2026 hottest eyelash trend',u:'https://liilash.com/blogs/knowledge/the-hottest-lash-trends-in-2026-the-styles-every-lash-artist-client-is-asking-for'},{s:'Lashvee',t:'Wet look lashes on TikTok 2026',u:'https://lashvee.com/2026-tiktok-eyelash-extension-trends/'}]},
+  hybrid:{title:'Hybrid wispy lashes',desc:'Blends classic (one extension per lash) and volume (fans of 2-6 ultra-fine extensions) techniques. Creates depth and texture — "woke up like this" natural-glam effect. Top guest choice at The Lash Lounge. Effortless and wearable every day.',insight:'Hybrid wispy is the salon-service version of what imPRESS Falsies and Falscara approximate for at-home consumers. This validates our product design direction. Marketing angle: "the hybrid wispy look, at home" — connects the salon trend to our retail products.',tags:[{t:'Top guest choice',c:'hot'},{t:'"Woke up like this"',c:'new'},{t:'Natural glam',c:'vol'}],stats:[{v:'#1',l:'Lash Lounge pick'},{v:'Classic+Vol',l:'Technique'},{v:'Low maint.',l:'Positioning'}],links:[{s:'The Lash Lounge',t:'2026 lash trends — hybrid extensions',u:'https://www.thelashlounge.com/blog/lash-extensions-inspo-the-hottest-lash-trends-in-2026/'},{s:'Lashphemy',t:'Top eyelash trends 2026',u:'https://lashphemy.com/blogs/blog/top-eyelash-trends-for-2026-what-s-hot-in-false-lashes-extensions'}]},
+  personal:{title:'Personalized lash mapping',desc:'Clients want lashes mapped specifically to their eye shape, lid space, brow structure, and lifestyle — not standard sets from a menu photo. Lash artists use precise mapping diagrams for each client. Reflects 2026 beauty shift toward personalization. AR try-ons and AI consultation tools are emerging.',insight:'This could influence how imPRESS is marketed. Showing the product on multiple eye shapes (instead of one model) addresses the personalization desire. Could also be a future platform feature: "find your imPRESS style by eye shape."',tags:[{t:'Anti one-size-fits-all',c:'hot'},{t:'AR/AI tools emerging',c:'new'},{t:'Higher ticket value',c:'vol'}],stats:[{v:'2026',l:'Personalization year'},{v:'AR/AI',l:'Emerging tools'},{v:'Higher',l:'Avg ticket'}],links:[{s:'Fashion Week Daily',t:'2026 lash trends — individuality over templates',u:'https://fashionweekdaily.com/2026-trends-in-eyelash-extensions-more-individuality-fewer-templates/'},{s:'Lash & Company',t:'Lash trends 2026 — personalization',u:'https://www.lashandcompany.com/fl-estero/lash-extension-trends-in-2026-whats-new-and-whats-staying-strong/'}]},
+  opi:{title:'OPI: pearl chrome gel launch',desc:'Industry coverage reports OPI launching a pearl chrome gel line for summer 2026, targeting the trend that beauty media is calling this season\'s top nail finish. OPI is known for strong salon/professional distribution; Kiss Beauty Group\'s strength is retail volume (Sally Beauty, CVS, Amazon).',insight:'This is a media-reported competitive move, not something we can verify in our own systems. What we can verify: our NAIL COLOR line is +142% WoW right now. Whether that growth is pearl-chrome shades specifically — and whether our shade range can compete with a dedicated launch — is a question for the product team, not something our sales data answers on its own.',tags:[{t:'Industry-reported move',c:'hot'},{t:'Salon channel focus',c:'new'},{t:'Unverified vs. our SKUs',c:'vol'}],stats:[{v:'Summer 2026',l:'Reported timing'},{v:'Salon',l:'Primary channel'},{v:'Unverified',l:'Our SKU overlap'}],links:[{s:'REFORMA',t:'Chrome nail trends 2026 — pearl & glazed',u:'https://reforma.eu/blogs/news/chrome-nail-trends-2026-glazed-pearl'}]},
+  ardell:{title:'Ardell: wispy SKU expansion at ULTA',desc:'Ardell is expanding its wispy and natural lash SKU range within ULTA — our #1 EYELASH retail account at $980K W26. Direct channel conflict: same ULTA customers buying our Falscara and imPRESS lashes are being targeted by Ardell\'s expanded natural/wispy assortment.',insight:'ULTA is our only dedicated beauty-specialty retail lash channel at significant volume. If Ardell wins shelf space, we lose. The angel lash and hybrid wispy trend is driving ULTA to want more natural lash options — we need to ensure our Falscara assortment at ULTA is maximized before Ardell takes the slots.',tags:[{t:'Targets our #1 account',c:'hot'},{t:'ULTA channel focus',c:'new'},{t:'Monitor sell-through',c:'vol'}],stats:[{v:'ULTA',l:'Our #1 lash account'},{v:'$980K',l:'Our ULTA W26'},{v:'55',l:'Our ULTA SKUs'}],links:[]},
+  essie:{title:'Essie: translucent pastels at Target',desc:'Essie is pushing a translucent pastel collection at Target this summer, aligning with the #2 trending nail aesthetic. Target is a key account where our nail products compete for shelf space. Essie\'s "salon-quality at drugstore price" positioning overlaps with our KISS NY and RK nail care lines.',insight:'Our moat vs. Essie is the press-on and gel at-home format where Essie has no meaningful presence. Strategy: defend differentiation through press-on and gel format, and ensure our translucent finishes have visible shelf placement at Target before Essie locks in the space.',tags:[{t:'Target channel overlap',c:'hot'},{t:'Pastel trend alignment',c:'new'},{t:'Press-on + Gel = our moat',c:'vol'}],stats:[{v:'Target',l:'Key overlap'},{v:'Translucent',l:'Shared trend'},{v:'Press-on+Gel',l:'Our edge'}],links:[]},
+  sally:{title:'Sally Beauty: Gel-at-home kit push',desc:'Sally Beauty is heavily promoting Gel-at-home starter kits this season — exactly when our RK One Step Gel line is surging +405% WoW through Sally Beauty locations. Favorable dynamic: Sally\'s marketing grows the Gel-at-home category, directly benefiting our SKUs. Sally Beauty is our #1, #2, and #3 NAIL COLOR account.',insight:'One of the rare cases where a competitor-adjacent action is clearly working in our favor. Recommend coordinating with Sally Beauty on any co-branded or co-placement opportunities to maximize this category growth window while it\'s happening.',tags:[{t:'Category growth benefits us',c:'new'},{t:'NAIL COLOR #1-3 via Sally',c:'hot'},{t:'Co-placement opportunity',c:'vol'}],stats:[{v:'#1-3',l:'Our rank at Sally'},{v:'+405%',l:'RK Gel WoW'},{v:'Favorable',l:'Dynamic for us'}],links:[]},
+  angel_tt:{title:'#AngelWingLashes — 42M+ TikTok views',desc:'42M+ TikTok views this week — the #1 lash-related social signal. Associated with #SireneEyes (siren eyes cat-eye mapping style). Consumers are bringing phone screenshots of this look directly to lash appointments, creating pull-through demand at the salon level.',insight:'Falscara and imPRESS Falsies are the at-home versions of what 42M TikTok users are watching and wanting. The marketing opportunity is straightforward: content showing how to achieve the angel lash look using imPRESS, placed where the audience already is (TikTok, Instagram Reels).',tags:[{t:'42M+ TikTok views',c:'hot'},{t:'Screenshot-driven demand',c:'vol'},{t:'#SireneEyes linked',c:'new'}],stats:[{v:'42M+',l:'TikTok views W26'},{v:'#1',l:'Lash trend TikTok'},{v:'Growing',l:'Week-over-week'}],links:[{s:'Lashvee',t:'2026 TikTok eyelash trends — Angel Lashes',u:'https://lashvee.com/2026-tiktok-eyelash-extension-trends/'}]},
+  glazed_tt:{title:'#GlazedNails — Instagram Reels trending',desc:'Top nail hashtag on Instagram Reels this week, driven by creator content featuring pearl chrome and glazed donut finishes. Associated with "quiet luxury" and "clean girl" aesthetics that dominate 2026. Creator content on this tag generates millions of impressions organically.',insight:'Our NAIL COLOR +142% WoW surge may partly reflect #GlazedNails driving consumers to search for at-home gel solutions and finding RK One Step Gel and Kiss NY Gel Pro. Recommend tagging our gel line content with #GlazedNails to capture discovery traffic while this tag is hot.',tags:[{t:'#1 nail tag Instagram',c:'hot'},{t:'Quiet luxury driver',c:'new'},{t:'Our Gel line aligned',c:'vol'}],stats:[{v:'#1',l:'Nail tag Instagram'},{v:'+142%',l:'Our NAIL COLOR WoW'},{v:'Aligned',l:'Our product fit'}],links:[{s:'Marie Claire',t:'June 2026 nail trends — glazed pearl chrome',u:'https://www.marieclaire.com/beauty/nails/june-2026-nail-trends/'}]},
+  mermaid:{title:'#MermaidChrome — 18M TikTok views',desc:'Fastest-accelerating nail hashtag on TikTok with 18M views and growing week-over-week. Uses iridescent chrome over blue/teal/aqua jelly bases for an underwater shimmer effect. Growing faster than #GlazedNails was at the same lifecycle stage — 6-8 weeks ago.',insight:'This is a gap. #MermaidChrome is accelerating and we currently have no dedicated mermaid chrome positioning. R&D lead time for a new SKU is longer than the trend window — but a content and marketing play targeting our existing blue/teal iridescent SKUs (if any exist) could capture some demand now.',tags:[{t:'18M views & accelerating',c:'hot'},{t:'Next #GlazedNails?',c:'new'},{t:'Potential gap for Kiss',c:'vol'}],stats:[{v:'18M+',l:'TikTok views W26'},{v:'Accelerating',l:'Growth trend'},{v:'Gap',l:'Our coverage'}],links:[{s:'Marie Claire',t:'Summer 2026 nail trends — mermaid chrome',u:'https://www.marieclaire.com/beauty/nails/summer-2026-nail-trends/'}]},
+  pressonpin:{title:'Press-on content +34% YoY Pinterest',desc:'Press-on nail content on Pinterest has grown 34% year-over-year. Pinterest is a strong purchase-intent signal with a 2-4 week lag from save to purchase. Users who save press-on content have high purchase conversion rates because the platform skews toward aspirational but actionable beauty.',insight:'imPRESS is the market leader in press-on nails and this is directly quantifiable. imPRESS Refills are already +6.4% WoW this week — confirming that Pinterest intent is converting to sales. Recommend increasing imPRESS Pinterest content spend to capture additional top-of-funnel while intent is high.',tags:[{t:'+34% YoY growth',c:'hot'},{t:'Purchase-intent signal',c:'new'},{t:'imPRESS = leader',c:'vol'}],stats:[{v:'+34%',l:'Pinterest YoY'},{v:'2-4 wks',l:'Pin-to-purchase lag'},{v:'+6.4%',l:'imPRESS WoW'}],links:[{s:'Who What Wear',t:'Summer 2026 nail trends — press-on popularity',u:'https://www.whowhatwear.com/beauty/nails/summer-2026-nail-trends'}]}
+};
+const tops={nails:[{rank:'#1',name:'2026 WG Halloween Nail Lash PPK',rev:'$1,654,000',wow:'NEW',up:true},{rank:'#2',name:'Kiss Powerflex Glue',rev:'$108,200',wow:'0.0%',up:false},{rank:'#3',name:'KS Nails — Curiosity',rev:'$108,100',wow:'0.0%',up:false}],eyelash:[{rank:'#1',name:'KS Falscara Bond & Seal',rev:'$71,600',wow:'-16.9%',up:false},{rank:'#2',name:'imPRESS Press on Falsies Refills 02',rev:'$50,900',wow:'+6.4%',up:true},{rank:'#3',name:'2026 WG Lash Halloween PPK',rev:'$46,700',wow:'NEW',up:true}],nailcolor:[{rank:'#1',name:'Kiss NY Gel Pro No Wipe Topcoat',rev:'$14,100',wow:'+213%',up:true},{rank:'#2',name:'Kiss NY Gel Pro Aphrodite',rev:'$6,200',wow:'+462%',up:true},{rank:'#3',name:'RK One Step Gel (full line)',rev:'$46,800+',wow:'+405%',up:true}],cosmetics:[{rank:'#1',name:'RK Lip Oil Box Set 48pcs — Clear',rev:'$42,200',wow:'0.0%',up:false},{rank:'#2',name:'RK Lip Oil Box Set (4 new SKUs)',rev:'$28,500',wow:'+405%',up:true},{rank:'#3',name:'RK Hydrating Lip Oil — Intense',rev:'$4,540',wow:'-30.5%',up:false}]};
+
+function showTop(){const k=document.getElementById('gsel').value;document.getElementById('t3cards').innerHTML=tops[k].map(p=>`<div class="t3c"><div class="t3r">${p.rank}</div><div class="t3n">${p.name}</div><div class="t3v">${p.rev}</div><div class="t3w" style="color:${p.up?'#2e7d32':'#c62828'};font-weight:600">${p.wow} WoW</div></div>`).join('');}
+showTop();
+
+function sw(t){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));document.querySelectorAll('.nt').forEach(b=>b.classList.remove('on'));document.getElementById('sec-'+t).classList.add('on');document.getElementById('tab-'+t).classList.add('on');}
+
+let activeT=null;
+function showT(key){
+  if(activeT===key){closePopup();return;}
+  activeT=key;
+  const d=TR[key];
+  document.getElementById('pt-title').textContent=d.title;
+  const sH=d.stats.map(s=>`<div class="stat"><div class="stat-v">${s.v}</div><div class="stat-l">${s.l}</div></div>`).join('');
+  const tH=d.tags.map(t=>`<span class="ttag ${t.c}">${t.t}</span>`).join('');
+  const lH=d.links.length?`<div class="divider"></div><div class="links-title">Read more</div>`+d.links.map(l=>`<a href="${l.u}" class="link-row" target="_blank" rel="noopener"><span class="link-src">${l.s}</span><span class="link-txt">${l.t}</span><i class="ti ti-arrow-right link-arr" aria-hidden="true"></i></a>`).join(''):'';
+  document.getElementById('pt-body').innerHTML=`<div class="stat-row">${sH}</div><div class="tags">${tH}</div><div class="p-desc">${d.desc}</div><div class="p-insight"><strong>What this means for Kiss Beauty Group</strong>${d.insight}</div>${lH}`;
+  document.getElementById('trend-popup').classList.add('open');
+  setTimeout(()=>document.getElementById('trend-popup').scrollIntoView({behavior:'smooth',block:'nearest'}),50);
+}
+function closePopup(){activeT=null;document.getElementById('trend-popup').classList.remove('open');}
+
+async function refreshTrends(){
+  const btn=document.getElementById('rbtn');btn.disabled=true;btn.innerHTML='<i class="ti ti-loader" aria-hidden="true"></i> Generating...';
+  document.getElementById('ai-trend-out').style.display='block';
+  const el=document.getElementById('ai-trend-txt');el.style.fontStyle='italic';el.style.color='var(--color-text-secondary)';el.textContent='Analyzing W26 beauty industry signals...';
+  try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,messages:[{role:'user',content:'You are a beauty industry analyst for Kiss Beauty Group\'s internal weekly digest. Write a 3-paragraph trend summary for W26 (Jun 22 2026): 1) dominant US market nail trends (pearl chrome, glazed finish, translucent pastels) and implications for Kiss Beauty Group product lines, 2) dominant lash trends (angel lashes, brown tones, wet look) and Kiss product alignment, 3) the most important competitive signals this week (OPI pearl chrome launch, Ardell at ULTA, Sally Beauty gel promotion) and one recommended action per signal. Specific, actionable, professional. No bullets. Under 220 words.'}]})});const d=await r.json();el.style.fontStyle='normal';el.style.color='var(--color-text-primary)';el.textContent=d.content?.[0]?.text||'Unable to generate.';}catch(e){el.style.fontStyle='normal';el.textContent='Network error. Please try again.';}
+  btn.disabled=false;btn.innerHTML='<i class="ti ti-refresh" aria-hidden="true"></i> AI summary';
+}
+
+async function runAnalysis(){
+  const btn=document.getElementById('abtn');btn.disabled=true;btn.innerHTML='<i class="ti ti-loader" aria-hidden="true"></i> Analyzing...';
+  const el=document.getElementById('ai-a-txt');el.style.fontStyle='italic';el.style.color='var(--color-text-secondary)';el.textContent='Cross-referencing trends with W26 Snowflake data...';
+  try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,messages:[{role:'user',content:'You are a beauty product strategist for Kiss Beauty Group. W26 data (week of Jun 22 2026): NAIL COLOR +142% WoW ($134K, RK One Step Gel +405% at Sally Beauty, Kiss NY Gel Pro). EYELASH $1.92M -31.7% WoW (Falscara Bond & Seal #1 at $71.6K). NAILS $3.85M -22.4% WoW (Powerflex Glue #2 at $108K, 338 customers). imPRESS Refills +6.4% WoW. Pearl chrome gel is #1 nail trend. Angel lashes #1 lash trend (42M TikTok views). Press-on Pinterest +34% YoY. OPI launched pearl chrome gel summer line. Ardell expanding wispy SKUs at ULTA. Sally Beauty promoting Gel-at-home kits (favorable for us). Give exactly 3 numbered recommendations. Each must name a specific product or product line, name a specific channel or action, and reference a specific data point. Under 180 words total.'}]})});const d=await r.json();el.style.fontStyle='normal';el.style.color='var(--color-text-primary)';el.textContent=d.content?.[0]?.text||'Unable to generate.';}catch(e){el.style.fontStyle='normal';el.textContent='Network error. Please try again.';}
+  btn.disabled=false;btn.innerHTML='<i class="ti ti-robot" aria-hidden="true"></i> Generate analysis';
+}
+
+let inputCount=0;
+async function submitFb(){
+  const team=document.getElementById('tsel').value,cardKey=document.getElementById('csel').value,txt=document.getElementById('ftxt').value.trim();
+  if(!txt)return;
+  const btn=document.getElementById('sbtn');btn.disabled=true;
+  document.getElementById('smsg-proc').style.display='flex';document.getElementById('smsg-ok').style.display='none';
+  if(cardKey!=='general'){document.getElementById('upd-'+cardKey).style.display='flex';const ch=document.getElementById('chip-'+cardKey);ch.className='fit-chip chip-pend';ch.innerHTML='<i class="ti ti-loader" aria-hidden="true" style="font-size:12px"></i> AI updating...';}
+  let aiResp=null;
+  if(cardKey!=='general'){
+    const meta=CM[cardKey];
+    try{
+      const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:600,messages:[{role:'user',content:`Update a product-trend alignment card for Kiss Beauty Group.\nProduct: ${CN[cardKey]}\nTrend: ${meta.trend}\nW26 Snowflake data: ${meta.data}\nTeam: ${team}\nTeam input: "${txt}"\nRespond ONLY in this exact JSON (no markdown, no extra text):\n{"label":"Strong fit or Moderate fit or Gap","signal":"one sentence under 15 words with a key number","tip_points":[{"type":"positive","text":"specific point referencing data or team input"},{"type":"positive","text":"another point"},{"type":"caution","text":"any remaining concern if applicable"}],"ai_summary":"2 sentences: what changed based on team input and what the updated label means"}`}]})});
+      const data=await r.json();const raw=data.content?.[0]?.text;
+      if(raw)try{aiResp=JSON.parse(raw);}catch(e){}
+    }catch(e){}
+    if(aiResp){
+      const ch=document.getElementById('chip-'+cardKey);
+      const cls=aiResp.label==='Strong fit'?'chip-hi':aiResp.label==='Gap'?'chip-gap':'chip-md';
+      const ico=aiResp.label==='Strong fit'?'ti-check':aiResp.label==='Gap'?'ti-x':'ti-alert-circle';
+      ch.className='fit-chip '+cls;
+      ch.innerHTML=`<i class="ti ${ico}" aria-hidden="true" style="font-size:12px"></i> ${aiResp.label} <span class="upd-badge"><i class="ti ti-refresh" aria-hidden="true" style="font-size:9px"></i> updated</span>`;
+      const tip=document.getElementById('tip-'+cardKey);
+      const pts=aiResp.tip_points.map(p=>`<div class="tip-row"><span class="tip-dot ${p.type==='positive'?'grn':'amb'}"></span><span>${p.text}</span></div>`).join('');
+      tip.innerHTML=`<div class="tip-title">${aiResp.label} — updated by ${team} team</div>${pts}<div class="tip-note">W26 Snowflake + ${team} team context · ${new Date().toLocaleDateString()}</div>`;
+      document.getElementById('sig-'+cardKey).innerHTML=aiResp.signal;
+      document.getElementById('card-'+cardKey).classList.add('updated');
+    }
+  }
+  const list=document.getElementById('idlist');
+  const empty=document.getElementById('empty-msg');if(empty)empty.remove();
+  const card=document.createElement('div');card.className='idea-c';
+  const color=TC[team]||'#555';
+  const cardLabel=cardKey==='general'?'General':CN[cardKey];
+  card.innerHTML=`<div class="idea-meta"><span class="itag" style="background:${color}">${team}</span>${cardKey!=='general'?`<span style="background:#e3f2fd;color:#0d47a1;padding:2px 7px;border-radius:8px;font-size:10px;font-weight:600">${cardLabel}</span>`:''} ${aiResp?'<span class="log-ai-badge"><i class="ti ti-robot" aria-hidden="true" style="font-size:10px"></i> AI updated card</span>':''}<span style="margin-left:auto;font-size:11px;color:var(--color-text-secondary)">Just now</span></div><div class="idea-txt">${txt}</div>${aiResp?`<div class="log-ai-resp"><i class="ti ti-sparkles" aria-hidden="true" style="font-size:11px"></i> ${aiResp.ai_summary}</div>`:''}`;
+  list.insertBefore(card,list.firstChild);
+  document.getElementById('ftxt').value='';
+  document.getElementById('smsg-proc').style.display='none';document.getElementById('smsg-ok').style.display='flex';
+  setTimeout(()=>document.getElementById('smsg-ok').style.display='none',3000);
+  btn.disabled=false;
+  if(cardKey!=='general')document.getElementById('upd-'+cardKey).style.display='none';
+  inputCount++;document.getElementById('input-count').textContent=inputCount;
+  try{await window.storage.set('fb_'+Date.now(),JSON.stringify({team,cardKey,txt,aiSummary:aiResp?.ai_summary,ts:new Date().toISOString()}),true);}catch(e){}
+}
+
+(async()=>{
+  try{
+    const keys=await window.storage.list('fb_',true);
+    if(keys?.keys?.length>0){
+      const list=document.getElementById('idlist');
+      const empty=document.getElementById('empty-msg');if(empty)empty.remove();
+      for(const k of keys.keys.slice(-5)){
+        try{const r=await window.storage.get(k,true);if(r?.value){const d=JSON.parse(r.value);inputCount++;const c=document.createElement('div');c.className='idea-c';const col=TC[d.team]||'#555';const cl=d.cardKey==='general'?'General':(CN[d.cardKey]||d.cardKey);c.innerHTML=`<div class="idea-meta"><span class="itag" style="background:${col}">${d.team}</span>${d.cardKey!=='general'?`<span style="background:#e3f2fd;color:#0d47a1;padding:2px 7px;border-radius:8px;font-size:10px;font-weight:600">${cl}</span>`:''} ${d.aiSummary?'<span class="log-ai-badge"><i class="ti ti-robot" aria-hidden="true" style="font-size:10px"></i> AI updated</span>':''}<span style="margin-left:auto;font-size:11px;color:var(--color-text-secondary)">${new Date(d.ts).toLocaleDateString()}</span></div><div class="idea-txt">${d.txt}</div>${d.aiSummary?`<div class="log-ai-resp"><i class="ti ti-sparkles" aria-hidden="true" style="font-size:11px"></i> ${d.aiSummary}</div>`:''}`;list.appendChild(c);}}catch(e){}
+      }
+      document.getElementById('input-count').textContent=inputCount;
+    }
+  }catch(e){}
+})();
+</script>
+
+</div>
+</body>
+</html>
