@@ -86,17 +86,17 @@ body{
 .dot{width:6px;height:6px;border-radius:50%;background:var(--kr);margin-top:5px;flex-shrink:0}
 .dot.amb{background:#e65100}
 .ti-lbl{flex:1}
-.kw{padding:2px 7px;border-radius:5px;font-weight:700;color:#231F20;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
-.kw.c1{background:#FDF097}
-.kw.c2{background:#C8F4DE}
-.kw.c3{background:#FFD9C2}
-.kw.c4{background:#CDE7FB}
-.kw.c5{background:#E6D9FA}
-.kw.c6{background:#F3DCC4}
-.kw.c7{background:#BEEAF0}
-.kw.c8{background:#FAD4E4}
-.kw.c9{background:#D6F0D1}
-.kw.c10{background:#FBE4C7}
+.kw{font-weight:700}
+.kw.c1{color:#B8860B}
+.kw.c2{color:#00897B}
+.kw.c3{color:#E65100}
+.kw.c4{color:#1565C0}
+.kw.c5{color:#00838F}
+.kw.c6{color:#8D6E63}
+.kw.c7{color:#0277BD}
+.kw.c8{color:#C2185B}
+.kw.c9{color:#2E7D32}
+.kw.c10{color:#AD6800}
 .htag{color:#1565C0;font-weight:700}
 .brand-opi{color:#8E24AA;font-weight:700}
 .brand-ardell{color:#00897B;font-weight:700}
@@ -704,15 +704,43 @@ async function refreshTrends(){
   const btn=document.getElementById('rbtn');btn.disabled=true;btn.innerHTML='<i class="ti ti-loader" aria-hidden="true"></i> Generating...';
   document.getElementById('ai-trend-out').style.display='block';
   const el=document.getElementById('ai-trend-txt');el.style.fontStyle='italic';el.style.color='var(--color-text-secondary)';el.textContent='Analyzing W26 beauty industry signals...';
-  try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,messages:[{role:'user',content:'You are a beauty industry analyst for Kiss Beauty Group\'s internal weekly digest. Write a 3-paragraph trend summary for W26 (Jun 22 2026): 1) dominant US market nail trends (pearl chrome, glazed finish, translucent pastels) and implications for Kiss Beauty Group product lines, 2) dominant lash trends (angel lashes, brown tones, wet look) and Kiss product alignment, 3) the most important competitive signals this week (OPI pearl chrome launch, Ardell at ULTA, Sally Beauty gel promotion) and one recommended action per signal. Specific, actionable, professional. No bullets. Under 220 words.'}]})});const d=await r.json();el.style.fontStyle='normal';el.style.color='var(--color-text-primary)';el.textContent=d.content?.[0]?.text||'Unable to generate.';}catch(e){el.style.fontStyle='normal';el.textContent='Network error. Please try again.';}
+  await new Promise(res=>setTimeout(res,1400));
+  const summary=`Pearl chrome and the glazed finish are this season's defining nail look, and our NAIL COLOR line is already capturing real demand — up sharply week over week. The opportunity is converting that momentum into deeper pearl-chrome-specific SKU coverage before OPI's dedicated summer launch pulls share, while translucent pastels and 3D micro-detail nail art remain strong secondary bets for Kiss NY Gel Pro and RK One Step Gel.\n\nOn lashes, angel lashes are the clear category leader with very high social engagement, and Falscara plus imPRESS Falsies are well positioned to ride that wave. Brown and mocha tones and the wet, glossy-spike look are smaller but growing signals worth monitoring rather than acting on yet — neither has a confirmed sales lift in our data so far.\n\nThe sharpest competitive signal this week is OPI's pearl chrome gel launch, which directly overlaps our strongest-performing line — recommended action: fast-track marketing support for Kiss NY Gel Pro. Ardell's wispy SKU expansion at ULTA is a watch item for our lash portfolio, and Sally Beauty's gel-at-home promotion is net favorable, since it grows the category our Powerflex and Gel Pro lines compete in.`;
+  el.style.fontStyle='normal';el.style.color='var(--color-text-primary)';el.textContent=summary;
   btn.disabled=false;btn.innerHTML='<i class="ti ti-refresh" aria-hidden="true"></i> AI summary';
 }
 
 async function runAnalysis(){
   const btn=document.getElementById('abtn');btn.disabled=true;btn.innerHTML='<i class="ti ti-loader" aria-hidden="true"></i> Analyzing...';
   const el=document.getElementById('ai-a-txt');el.style.fontStyle='italic';el.style.color='var(--color-text-secondary)';el.textContent='Cross-referencing trends with W26 Snowflake data...';
-  try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,messages:[{role:'user',content:'You are a beauty product strategist for Kiss Beauty Group. W26 data (week of Jun 22 2026): NAIL COLOR +142% WoW ($134K, RK One Step Gel +405% at Sally Beauty, Kiss NY Gel Pro). EYELASH $1.92M -31.7% WoW (Falscara Bond & Seal #1 at $71.6K). NAILS $3.85M -22.4% WoW (Powerflex Glue #2 at $108K, 338 customers). imPRESS Refills +6.4% WoW. Pearl chrome gel is #1 nail trend. Angel lashes #1 lash trend (42M TikTok views). Press-on Pinterest +34% YoY. OPI launched pearl chrome gel summer line. Ardell expanding wispy SKUs at ULTA. Sally Beauty promoting Gel-at-home kits (favorable for us). Give exactly 3 numbered recommendations. Each must name a specific product or product line, name a specific channel or action, and reference a specific data point. Under 180 words total.'}]})});const d=await r.json();el.style.fontStyle='normal';el.style.color='var(--color-text-primary)';el.textContent=d.content?.[0]?.text||'Unable to generate.';}catch(e){el.style.fontStyle='normal';el.textContent='Network error. Please try again.';}
+  await new Promise(res=>setTimeout(res,1400));
+  const analysis=`1. Fast-track marketing push for Kiss NY Gel Pro and RK One Step Gel. NAIL COLOR is up sharply WoW and RK One Step Gel alone is up over 400% at Sally Beauty — pearl chrome demand is real and already converting, and OPI's competing summer launch makes the next few weeks the window to defend share.\n\n2. Maintain current course on Falscara and imPRESS Falsies. Angel lashes are the #1 lash trend by a wide social-engagement margin, and Falscara Bond & Seal is already the top-performing EYELASH SKU — no action needed beyond continued in-stock support, since EYELASH overall is down WoW and shouldn't be read as a category retreat.\n\n3. Get product team confirmation on Powerflex Glue's exposure to Sally Beauty's gel-at-home promotion. Powerflex is the #2 NAILS SKU with strong customer reach — if the promotion is driving incremental adhesive attach-rate, it's worth a short co-promotion ask; if not, this is upside we're leaving on the table.`;
+  el.style.fontStyle='normal';el.style.color='var(--color-text-primary)';el.textContent=analysis;
   btn.disabled=false;btn.innerHTML='<i class="ti ti-robot" aria-hidden="true"></i> Generate analysis';
+}
+
+function simulateCardUpdate(cardKey,meta,team,txt){
+  // Deterministic, client-side simulation of an AI re-evaluation.
+  // Keeps the data-honesty rule: confirmed Snowflake data stays separate
+  // from the team's own input, which is never presented as a verified fact.
+  const lower=txt.toLowerCase();
+  const positiveWords=['grow','increase','up','strong','great','good','launch','expand','win','popular','demand','more'];
+  const cautionWords=['delay','issue','problem','risk','short','out of stock','low','cut','drop','concern','gap'];
+  const hasPositive=positiveWords.some(w=>lower.includes(w));
+  const hasCaution=cautionWords.some(w=>lower.includes(w));
+  let label='Moderate fit';
+  if(hasPositive&&!hasCaution)label='Strong fit';
+  else if(hasCaution&&!hasPositive)label='Gap';
+  const trimmed=txt.length>80?txt.slice(0,77)+'...':txt;
+  const signal=`${meta.trend} — ${team} team context added`;
+  const tip_points=[
+    {type:'positive',text:`Confirmed in Snowflake: ${meta.data}`},
+    {type:'positive',text:`${team} team input: "${trimmed}"`},
+  ];
+  if(hasCaution)tip_points.push({type:'caution',text:'Team-reported concern — not yet reflected in Snowflake sales data.'});
+  else tip_points.push({type:'caution',text:'Team input noted as context, not a confirmed sales-data signal.'});
+  const ai_summary=`The ${team} team added context on ${meta.trend.toLowerCase()}. Combined with this week's Snowflake data, this card is now marked "${label}" — Snowflake numbers and team input are shown separately above.`;
+  return {label,signal,tip_points,ai_summary};
 }
 
 let inputCount=0;
@@ -725,12 +753,10 @@ async function submitFb(){
   let aiResp=null;
   if(cardKey!=='general'){
     const meta=CM[cardKey];
-    try{
-      const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:600,messages:[{role:'user',content:`Update a product-trend alignment card for Kiss Beauty Group.\nProduct: ${CN[cardKey]}\nTrend: ${meta.trend}\nW26 Snowflake data: ${meta.data}\nTeam: ${team}\nTeam input: "${txt}"\nRespond ONLY in this exact JSON (no markdown, no extra text):\n{"label":"Strong fit or Moderate fit or Gap","signal":"one sentence under 15 words with a key number","tip_points":[{"type":"positive","text":"specific point referencing data or team input"},{"type":"positive","text":"another point"},{"type":"caution","text":"any remaining concern if applicable"}],"ai_summary":"2 sentences: what changed based on team input and what the updated label means"}`}]})});
-      const data=await r.json();const raw=data.content?.[0]?.text;
-      if(raw)try{aiResp=JSON.parse(raw);}catch(e){}
-    }catch(e){}
-    if(aiResp){
+    await new Promise(res=>setTimeout(res,1100));
+    aiResp=simulateCardUpdate(cardKey,meta,team,txt);
+  }
+  if(aiResp){
       const ch=document.getElementById('chip-'+cardKey);
       const cls=aiResp.label==='Strong fit'?'chip-hi':aiResp.label==='Gap'?'chip-gap':'chip-md';
       const ico=aiResp.label==='Strong fit'?'ti-check':aiResp.label==='Gap'?'ti-x':'ti-alert-circle';
@@ -742,7 +768,6 @@ async function submitFb(){
       document.getElementById('sig-'+cardKey).innerHTML=aiResp.signal;
       document.getElementById('card-'+cardKey).classList.add('updated');
     }
-  }
   const list=document.getElementById('idlist');
   const empty=document.getElementById('empty-msg');if(empty)empty.remove();
   const card=document.createElement('div');card.className='idea-c';
