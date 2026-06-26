@@ -86,6 +86,22 @@ body{
 .dot{width:6px;height:6px;border-radius:50%;background:var(--kr);margin-top:5px;flex-shrink:0}
 .dot.amb{background:#e65100}
 .ti-lbl{flex:1}
+.kw{padding:2px 7px;border-radius:5px;font-weight:700;color:#231F20;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+.kw.c1{background:#FDF097}
+.kw.c2{background:#C8F4DE}
+.kw.c3{background:#FFD9C2}
+.kw.c4{background:#CDE7FB}
+.kw.c5{background:#E6D9FA}
+.kw.c6{background:#F3DCC4}
+.kw.c7{background:#BEEAF0}
+.kw.c8{background:#FAD4E4}
+.kw.c9{background:#D6F0D1}
+.kw.c10{background:#FBE4C7}
+.htag{color:#1565C0;font-weight:700}
+.brand-opi{color:#8E24AA;font-weight:700}
+.brand-ardell{color:#00897B;font-weight:700}
+.brand-essie{color:#E65100;font-weight:700}
+.brand-sally{color:#C2185B;font-weight:700}
 .ti-ic{font-size:13px;color:var(--color-text-secondary);flex-shrink:0;margin-top:2px;transition:transform .15s}
 .ti:hover .ti-ic{color:var(--kr);transform:translateX(2px)}
 
@@ -140,7 +156,15 @@ body{
 .tip-wrap{position:relative;display:inline-flex;align-items:center}
 .hover-q{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:var(--color-background-secondary);border:1px solid var(--color-border-secondary);font-size:12px;color:var(--color-text-secondary);cursor:default;flex-shrink:0;font-weight:700;line-height:1}
 .tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:270px;background:#ffffff;border:1px solid #d8d6d2;border-radius:var(--border-radius-lg);padding:13px;font-size:13px;line-height:1.55;color:#231F20;z-index:20;display:none;box-shadow:0 8px 24px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.1)}
-.tip-wrap:hover .tip{display:block}
+#tip-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.35);z-index:100}
+@media (max-width:560px){
+  #tip-overlay.on{display:block}
+}
+@media (max-width:560px){
+  .tip{position:fixed;left:16px;right:16px;width:auto;bottom:auto;top:50%;transform:translateY(-50%);max-height:70vh;overflow-y:auto;z-index:101}
+}
+.tip-wrap:hover .tip,.tip-wrap.open .tip{display:block}
+.hover-q.open{background:var(--kr);color:#fff;border-color:var(--kr)}
 .tip-title{font-weight:700;margin-bottom:6px;font-size:13px;color:#231F20}
 .tip-row{display:flex;align-items:flex-start;gap:6px;margin-bottom:4px;font-size:13px;color:#231F20}
 .tip-dot{width:6px;height:6px;border-radius:50%;margin-top:5px;flex-shrink:0}
@@ -231,7 +255,11 @@ body{
 .dp-row:last-child{border-bottom:none}
 .dp-tag{padding:2px 7px;border-radius:8px;font-size:12px;white-space:nowrap;flex-shrink:0;font-weight:600}
 .flbl{font-size:13px;font-weight:600;display:block;margin-bottom:5px;color:var(--color-text-primary)}
-.fsel,.ftxt{width:100%;font-family:var(--font-sans);font-size:14px;padding:8px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary)}
+.fsel,.ftxt{width:100%;font-family:var(--font-sans);font-size:14px;padding:9px 11px;border:1.5px solid #8a8782;border-radius:var(--border-radius-md);background:#ffffff;color:var(--color-text-primary);transition:border-color .15s,box-shadow .15s;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.fsel{cursor:pointer}
+.fsel:hover,.ftxt:hover{border-color:var(--kr)}
+.fsel:focus,.ftxt:focus{outline:none;border-color:var(--kr);box-shadow:0 0 0 3px rgba(215,41,52,.15)}
+.form-card{background:var(--color-background-secondary);border:1.5px solid #cfccc6;border-radius:var(--border-radius-lg);padding:16px;margin-top:4px}
 .ftxt{min-height:76px;resize:vertical}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 .sbtn{background:var(--kr);color:#fff;border:none;padding:9px 18px;border-radius:var(--border-radius-md);font-size:14px;cursor:pointer;font-family:var(--font-sans);display:flex;align-items:center;gap:6px;font-weight:500}
@@ -250,6 +278,8 @@ body{
 .hlbl{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--color-text-secondary);font-weight:700;margin-bottom:6px}
 .teamColors{--t-mkt:#1565c0;--t-prod:#2e7d32;--t-sales:#b71c1c;--t-sc:#e65100;--t-rnd:#6a1b9a;--t-fin:#00695c;--t-oth:#555}
 </style>
+
+<div id="tip-overlay" onclick="event.stopPropagation();document.querySelectorAll('.tip-wrap.open').forEach(function(w){w.classList.remove('open');var q=w.querySelector('.hover-q');if(q)q.classList.remove('open');});this.classList.remove('on');"></div>
 
 <div class="teamColors" style="border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;background:var(--color-background-primary)">
 
@@ -326,33 +356,33 @@ body{
     <div class="tgrid">
       <div class="tc">
         <div class="tct"><i class="ti ti-sparkles" aria-hidden="true"></i> Nail — market demand</div>
-        <div class="ti" onclick="showT('pearl')"><span class="dot"></span><span class="ti-lbl">Pearl chrome & glazed finish — summer #1</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
-        <div class="ti" onclick="showT('pastel')"><span class="dot"></span><span class="ti-lbl">Translucent pastels with shimmer accent</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
-        <div class="ti" onclick="showT('3d')"><span class="dot"></span><span class="ti-lbl">3D micro details — pearls, droplets, florals</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
-        <div class="ti" onclick="showT('jelly')"><span class="dot"></span><span class="ti-lbl">Jelly & glazed donut finishes returning</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
-        <div class="ti" onclick="showT('square')"><span class="dot"></span><span class="ti-lbl">Short square shapes — practical luxury</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('pearl')"><span class="dot"></span><span class="ti-lbl"><span class="kw c5">Pearl chrome</span> & glazed finish — summer #1</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('pastel')"><span class="dot"></span><span class="ti-lbl"><span class="kw c2">Translucent pastels</span> with shimmer accent</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('3d')"><span class="dot"></span><span class="ti-lbl"><span class="kw c3">3D micro details</span> — pearls, droplets, florals</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('jelly')"><span class="dot"></span><span class="ti-lbl"><span class="kw c4">Jelly & glazed donut</span> finishes returning</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('square')"><span class="dot"></span><span class="ti-lbl"><span class="kw c1">Short square shapes</span> — practical luxury</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
       </div>
       <div class="tc">
         <div class="tct"><i class="ti ti-eye" aria-hidden="true"></i> Lash — market demand</div>
-        <div class="ti" onclick="showT('angel')"><span class="dot"></span><span class="ti-lbl">Angel lashes — ultra-fine wispy, 42M TikTok views</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
-        <div class="ti" onclick="showT('brown')"><span class="dot"></span><span class="ti-lbl">Brown & mocha tones over jet black</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
-        <div class="ti" onclick="showT('wet')"><span class="dot"></span><span class="ti-lbl">Wet look / glossy sealed spikes — viral</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
-        <div class="ti" onclick="showT('hybrid')"><span class="dot"></span><span class="ti-lbl">Hybrid wispy (classic + volume blend)</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
-        <div class="ti" onclick="showT('personal')"><span class="dot"></span><span class="ti-lbl">Personalized lash mapping by eye shape</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('angel')"><span class="dot"></span><span class="ti-lbl"><span class="kw c5">Angel lashes</span> — ultra-fine wispy, 42M TikTok views</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('brown')"><span class="dot"></span><span class="ti-lbl"><span class="kw c6">Brown & mocha tones</span> over jet black</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('wet')"><span class="dot"></span><span class="ti-lbl"><span class="kw c7">Wet look</span> / glossy sealed spikes — viral</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('hybrid')"><span class="dot"></span><span class="ti-lbl"><span class="kw c8">Hybrid wispy</span> (classic + volume blend)</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('personal')"><span class="dot"></span><span class="ti-lbl"><span class="kw c9">Personalized lash mapping</span> by eye shape</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
       </div>
       <div class="tc">
         <div class="tct"><i class="ti ti-building-store" aria-hidden="true"></i> Competitor moves</div>
-        <div class="ti" onclick="showT('opi')"><span class="dot amb"></span><span class="ti-lbl">OPI: pearl chrome gel line — summer 2026</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
-        <div class="ti" onclick="showT('ardell')"><span class="dot amb"></span><span class="ti-lbl">Ardell: wispy SKU expansion at ULTA</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
-        <div class="ti" onclick="showT('essie')"><span class="dot amb"></span><span class="ti-lbl">Essie: translucent pastels push at Target</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
-        <div class="ti" onclick="showT('sally')"><span class="dot amb"></span><span class="ti-lbl">Sally Beauty: Gel-at-home kit heavy promo</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('opi')"><span class="dot amb"></span><span class="ti-lbl"><span class="brand-opi">OPI</span>: pearl chrome gel line — summer 2026</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('ardell')"><span class="dot amb"></span><span class="ti-lbl"><span class="brand-ardell">Ardell</span>: wispy SKU expansion at ULTA</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('essie')"><span class="dot amb"></span><span class="ti-lbl"><span class="brand-essie">Essie</span>: translucent pastels push at Target</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('sally')"><span class="dot amb"></span><span class="ti-lbl"><span class="brand-sally">Sally Beauty</span>: Gel-at-home kit heavy promo</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
       </div>
       <div class="tc">
         <div class="tct"><i class="ti ti-brand-tiktok" aria-hidden="true"></i> Social signals</div>
-        <div class="ti" onclick="showT('angel_tt')"><span class="dot"></span><span class="ti-lbl">#AngelWingLashes — 42M+ TikTok views W26</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
-        <div class="ti" onclick="showT('glazed_tt')"><span class="dot"></span><span class="ti-lbl">#GlazedNails — top tag, Instagram Reels</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
-        <div class="ti" onclick="showT('mermaid')"><span class="dot"></span><span class="ti-lbl">#MermaidChrome — 18M views, accelerating</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
-        <div class="ti" onclick="showT('pressonpin')"><span class="dot"></span><span class="ti-lbl">Press-on nail content +34% YoY Pinterest</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('angel_tt')"><span class="dot"></span><span class="ti-lbl"><span class="htag">#AngelWingLashes</span> — 42M+ TikTok views W26</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('glazed_tt')"><span class="dot"></span><span class="ti-lbl"><span class="htag">#GlazedNails</span> — top tag, Instagram Reels</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('mermaid')"><span class="dot"></span><span class="ti-lbl"><span class="htag">#MermaidChrome</span> — 18M views, accelerating</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
+        <div class="ti" onclick="showT('pressonpin')"><span class="dot"></span><span class="ti-lbl">Press-on nail content <span class="kw c10">+34% YoY</span> Pinterest</span><i class="ti ti-chevron-right ti-ic" aria-hidden="true"></i></div>
       </div>
     </div>
 
@@ -374,12 +404,12 @@ body{
 
     <div class="zone-hdr int">
       <div class="zone-icon int"><i class="ti ti-box" aria-hidden="true"></i></div>
-      <div><div class="zone-label int">Our products — Kiss Beauty Group alignment</div><div class="zone-sub">How our key lines fit each industry trend. Based on W26 Snowflake sales data. Hover ? for reasoning.</div></div>
+      <div><div class="zone-label int">Our products — Kiss Beauty Group alignment</div><div class="zone-sub">How our key lines fit each industry trend. Based on W26 Snowflake sales data. Tap or hover ? for reasoning.</div></div>
       <span class="zone-badge int">Internal</span>
     </div>
     <div class="how-box">
       <i class="ti ti-info-circle" aria-hidden="true"></i>
-      <div class="how-text"><strong>How labels are set:</strong> Strong / Moderate / Gap reflects (1) whether our SKUs directly address the trend and (2) what W26 Snowflake sales data signals. Hover <span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:var(--color-background-secondary);border:1px solid var(--color-border-secondary);font-size:10px;font-weight:700">?</span> on any card for specific data reasoning. Submit team context in Team Input to update cards in real time.</div>
+      <div class="how-text"><strong>How labels are set:</strong> Strong / Moderate / Gap reflects (1) whether our SKUs directly address the trend and (2) what W26 Snowflake sales data signals. Tap or hover <span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:var(--color-background-secondary);border:1px solid var(--color-border-secondary);font-size:10px;font-weight:700">?</span> on any card for specific data reasoning. Submit team context in Team Input to update cards in real time.</div>
     </div>
     <div class="fit-grid">
       <div class="fit-card" id="card-gel">
@@ -387,7 +417,7 @@ body{
         <div class="fit-product">Kiss NY Gel Pro / RK One Step Gel</div>
         <div class="fit-status">
           <span class="fit-chip chip-md" id="chip-gel"><i class="ti ti-alert-circle" aria-hidden="true" style="font-size:12px"></i> Moderate fit</span>
-          <div class="tip-wrap"><span class="hover-q">?</span>
+          <div class="tip-wrap" onclick="event.stopPropagation();toggleTip(this)"><span class="hover-q">?</span>
             <div class="tip" id="tip-gel"><div class="tip-title">Based on W26 Snowflake data</div><div class="tip-row"><span class="tip-dot grn"></span><span>NAIL COLOR +142% WoW — gel demand real and growing</span></div><div class="tip-row"><span class="tip-dot grn"></span><span>RK One Step Gel & Kiss NY Gel Pro are the top-performing SKUs</span></div><div class="tip-row"><span class="tip-dot amb"></span><span>Pearl chrome trend is #1 but specific SKU coverage vs. competitors needs team validation</span></div><div class="tip-note">Awaiting product team input to confirm SKU details</div></div>
           </div>
         </div>
@@ -399,7 +429,7 @@ body{
         <div class="fit-product">imPRESS Press-On Nails & Falsies</div>
         <div class="fit-status">
           <span class="fit-chip chip-hi" id="chip-presson"><i class="ti ti-check" aria-hidden="true" style="font-size:12px"></i> Strong fit</span>
-          <div class="tip-wrap"><span class="hover-q">?</span>
+          <div class="tip-wrap" onclick="event.stopPropagation();toggleTip(this)"><span class="hover-q">?</span>
             <div class="tip" id="tip-presson"><div class="tip-title">Based on W26 Snowflake data</div><div class="tip-row"><span class="tip-dot grn"></span><span>imPRESS Refills +6.4% WoW — real demand conversion happening</span></div><div class="tip-row"><span class="tip-dot grn"></span><span>Pinterest press-on content +34% YoY — strong purchase-intent signal (2-4 wk lag)</span></div><div class="tip-row"><span class="tip-dot grn"></span><span>imPRESS is the market leader in press-on nails category</span></div><div class="tip-note">Source: W26 Snowflake · imPRESS Refills $51K</div></div>
           </div>
         </div>
@@ -411,7 +441,7 @@ body{
         <div class="fit-product">KS Falscara + imPRESS Falsies</div>
         <div class="fit-status">
           <span class="fit-chip chip-hi" id="chip-falscara"><i class="ti ti-check" aria-hidden="true" style="font-size:12px"></i> Strong fit</span>
-          <div class="tip-wrap"><span class="hover-q">?</span>
+          <div class="tip-wrap" onclick="event.stopPropagation();toggleTip(this)"><span class="hover-q">?</span>
             <div class="tip" id="tip-falscara"><div class="tip-title">Based on W26 Snowflake data</div><div class="tip-row"><span class="tip-dot grn"></span><span>Falscara Bond & Seal is #1 EYELASH product at $71.6K W26</span></div><div class="tip-row"><span class="tip-dot grn"></span><span>Falscara's wispy natural design directly matches angel lash aesthetic</span></div><div class="tip-row"><span class="tip-dot amb"></span><span>EYELASH -31.7% WoW overall — context from sales team needed</span></div><div class="tip-note">Source: W26 Snowflake · Falscara $71.6K · #AngelWingLashes 42M views</div></div>
           </div>
         </div>
@@ -423,7 +453,7 @@ body{
         <div class="fit-product">KS Lash Faux Mink / Blowout Lash</div>
         <div class="fit-status">
           <span class="fit-chip chip-md" id="chip-brownlash"><i class="ti ti-alert-circle" aria-hidden="true" style="font-size:12px"></i> Moderate fit</span>
-          <div class="tip-wrap"><span class="hover-q">?</span>
+          <div class="tip-wrap" onclick="event.stopPropagation();toggleTip(this)"><span class="hover-q">?</span>
             <div class="tip" id="tip-brownlash"><div class="tip-title">Based on W26 Snowflake data</div><div class="tip-row"><span class="tip-dot grn"></span><span>Faux Mink 3D at $30K, Blowout Lash at $34K — category present</span></div><div class="tip-row"><span class="tip-dot amb"></span><span>Brown/mocha specific SKU count needs product team validation</span></div><div class="tip-row"><span class="tip-dot amb"></span><span>Ardell expanding brown SKUs at ULTA — our #1 lash channel ($980K)</span></div><div class="tip-note">Awaiting product team input on brown/mocha SKU availability</div></div>
           </div>
         </div>
@@ -435,7 +465,7 @@ body{
         <div class="fit-product">Kiss Powerflex Glue / Power Glue</div>
         <div class="fit-status">
           <span class="fit-chip chip-hi" id="chip-glue"><i class="ti ti-check" aria-hidden="true" style="font-size:12px"></i> Strong fit</span>
-          <div class="tip-wrap"><span class="hover-q">?</span>
+          <div class="tip-wrap" onclick="event.stopPropagation();toggleTip(this)"><span class="hover-q">?</span>
             <div class="tip" id="tip-glue"><div class="tip-title">Based on W26 Snowflake data</div><div class="tip-row"><span class="tip-dot grn"></span><span>Powerflex Glue NAILS #2 at $108K, 338 unique customers</span></div><div class="tip-row"><span class="tip-dot grn"></span><span>Power Glue Brush-On NAILS #4 at $70K, 158 customers</span></div><div class="tip-row"><span class="tip-dot grn"></span><span>Press-on boom directly drives adhesive co-purchase demand</span></div><div class="tip-note">Source: W26 Snowflake · Powerflex $108K · Power Glue $70K</div></div>
           </div>
         </div>
@@ -447,7 +477,7 @@ body{
         <div class="fit-product">RK Lip Oil Box Set (48pc)</div>
         <div class="fit-status">
           <span class="fit-chip chip-hi" id="chip-lipoil"><i class="ti ti-check" aria-hidden="true" style="font-size:12px"></i> Strong fit</span>
-          <div class="tip-wrap"><span class="hover-q">?</span>
+          <div class="tip-wrap" onclick="event.stopPropagation();toggleTip(this)"><span class="hover-q">?</span>
             <div class="tip" id="tip-lipoil"><div class="tip-title">Based on W26 Snowflake data</div><div class="tip-row"><span class="tip-dot grn"></span><span>RK Lip Oil Clear COSMETICS #1 at $42K W26</span></div><div class="tip-row"><span class="tip-dot grn"></span><span>4 new Lip Oil SKUs launched at +405% WoW — strong momentum</span></div><div class="tip-row"><span class="tip-dot grn"></span><span>257 unique customers — widest COSMETICS distribution this week</span></div><div class="tip-note">Source: W26 Snowflake · RK Lip Oil $42K · 4 new SKUs +405%</div></div>
           </div>
         </div>
@@ -552,6 +582,7 @@ body{
     </div>
     <div class="divider"></div>
     <div class="stitle"><i class="ti ti-send" aria-hidden="true"></i> Submit for next week (W27)</div>
+    <div class="form-card">
     <div class="form-row">
       <div><label class="flbl">Your team</label>
         <select class="fsel" id="tsel">
@@ -580,6 +611,7 @@ body{
       <button class="sbtn" id="sbtn" onclick="submitFb()"><i class="ti ti-send" aria-hidden="true"></i> Submit & update card</button>
       <div class="smsg proc" id="smsg-proc"><i class="ti ti-loader" aria-hidden="true"></i> Claude AI is re-evaluating the card...</div>
       <div class="smsg ok" id="smsg-ok"><i class="ti ti-check" aria-hidden="true"></i> Card updated with your input.</div>
+    </div>
     </div>
     <div class="divider"></div>
     <div class="stitle"><i class="ti ti-list" aria-hidden="true"></i> Submitted this week</div>
@@ -621,6 +653,30 @@ function showTop(){const k=document.getElementById('gsel').value;document.getEle
 showTop();
 
 function sw(t){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));document.querySelectorAll('.nt').forEach(b=>b.classList.remove('on'));document.getElementById('sec-'+t).classList.add('on');document.getElementById('tab-'+t).classList.add('on');}
+
+function toggleTip(wrap){
+  var wasOpen = wrap.classList.contains('open');
+  document.querySelectorAll('.tip-wrap.open').forEach(function(w){
+    w.classList.remove('open');
+    var q = w.querySelector('.hover-q'); if(q) q.classList.remove('open');
+  });
+  var overlay = document.getElementById('tip-overlay');
+  if(!wasOpen){
+    wrap.classList.add('open');
+    var q2 = wrap.querySelector('.hover-q'); if(q2) q2.classList.add('open');
+    if(overlay) overlay.classList.add('on');
+  } else {
+    if(overlay) overlay.classList.remove('on');
+  }
+}
+document.addEventListener('click', function(){
+  document.querySelectorAll('.tip-wrap.open').forEach(function(w){
+    w.classList.remove('open');
+    var q = w.querySelector('.hover-q'); if(q) q.classList.remove('open');
+  });
+  var overlay = document.getElementById('tip-overlay');
+  if(overlay) overlay.classList.remove('on');
+});
 
 let activeT=null;
 function showT(key){
@@ -710,7 +766,6 @@ async function submitFb(){
   }catch(e){}
 })();
 </script>
-
 </div>
 </body>
 </html>
